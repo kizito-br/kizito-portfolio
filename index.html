@@ -2032,17 +2032,17 @@
       grid-template-columns: repeat(4, minmax(0, 1fr));
       gap: 0.5rem;
       align-items: start;
+      padding-top: 26px;
     }
 
     .edu-journey-line {
       position: absolute;
-      left: 12%;
-      right: 12%;
-      top: 17px;
-      height: 4px;
+      left: 12.5%;
+      right: 12.5%;
+      top: 43px;
+      height: 5px;
       border-radius: 999px;
       background: var(--line);
-      overflow: hidden;
       z-index: 1;
     }
 
@@ -2051,11 +2051,81 @@
       height: 100%;
       border-radius: 999px;
       background: linear-gradient(90deg, var(--teal) 0%, var(--accent) 100%);
-      transition: width 0.85s cubic-bezier(.22, 1, .36, 1);
+      animation: edu-road-fill 2.4s cubic-bezier(.35, 0, .2, 1) infinite;
     }
 
-    .edu-journey-fill.is-resetting {
-      transition: none;
+    .edu-car {
+      position: absolute;
+      left: 0%;
+      top: -26px;
+      width: 44px;
+      height: 24px;
+      transform: translateX(-50%);
+      pointer-events: none;
+      z-index: 5;
+      filter: drop-shadow(0 4px 6px rgba(20, 33, 61, 0.2));
+      animation: edu-car-drive 2.4s cubic-bezier(.35, 0, .2, 1) infinite;
+      will-change: left, transform, opacity;
+    }
+
+    .edu-car svg {
+      width: 100%;
+      height: 100%;
+      overflow: visible;
+    }
+
+    .edu-car .car-wheel {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: gear-spin 0.45s linear infinite;
+    }
+
+    .edu-car .car-puff {
+      animation: car-puff 0.55s ease-out infinite;
+    }
+
+    @keyframes edu-road-fill {
+      0% { width: 0%; opacity: 1; }
+      82% { width: 100%; opacity: 1; }
+      94% { width: 100%; opacity: 1; }
+      99% { width: 100%; opacity: 0; }
+      100% { width: 0%; opacity: 0; }
+    }
+
+    @keyframes edu-car-drive {
+      0% {
+        left: 0%;
+        opacity: 0;
+        transform: translateX(-50%) translateY(0) scale(0.92);
+      }
+      7% {
+        left: 2%;
+        opacity: 1;
+        transform: translateX(-50%) translateY(-1px) scale(1);
+      }
+      40% {
+        transform: translateX(-50%) translateY(-2px) scale(1);
+      }
+      82% {
+        left: 100%;
+        opacity: 1;
+        transform: translateX(-50%) translateY(0) scale(1);
+      }
+      94% {
+        left: 100%;
+        opacity: 1;
+        transform: translateX(-50%) translateY(0) scale(1.04);
+      }
+      100% {
+        left: 100%;
+        opacity: 0;
+        transform: translateX(-50%) translateY(0) scale(0.92);
+      }
+    }
+
+    @keyframes car-puff {
+      0% { opacity: 0.75; transform: translateX(0) scale(0.8); }
+      100% { opacity: 0; transform: translateX(-7px) scale(1.4); }
     }
 
     .edu-step {
@@ -2079,36 +2149,58 @@
       height: 34px;
       border-radius: 50%;
       background: var(--card);
-      border: 2.5px solid var(--line);
-      color: var(--muted);
+      border: 2.5px solid var(--teal);
+      color: var(--teal);
       font-family: var(--serif);
       font-size: 0.78rem;
       font-weight: 700;
       display: grid;
       place-items: center;
       box-shadow: 0 4px 10px rgba(20, 33, 61, 0.08);
-      transition: transform 0.32s cubic-bezier(.22, 1, .36, 1),
-        border-color 0.32s ease,
-        background-color 0.32s ease,
-        color 0.32s ease,
-        box-shadow 0.32s ease;
+      transition: transform 0.28s cubic-bezier(.22, 1, .36, 1),
+        border-color 0.28s ease,
+        background-color 0.28s ease,
+        color 0.28s ease,
+        box-shadow 0.28s ease;
     }
 
-    .edu-step.is-passed .edu-step-node {
-      border-color: var(--teal);
-      color: var(--teal);
+    .edu-step:nth-of-type(1) .edu-step-node {
+      animation: edu-node-pulse-1 2.4s ease-in-out infinite;
     }
 
-    .edu-step.is-current .edu-step-node {
-      transform: scale(1.14);
-      border-color: var(--accent);
-      background: var(--accent);
-      color: #fff;
-      box-shadow: 0 0 0 6px rgba(224, 122, 95, 0.2), 0 6px 14px rgba(224, 122, 95, 0.28);
+    .edu-step:nth-of-type(2) .edu-step-node {
+      animation: edu-node-pulse-2 2.4s ease-in-out infinite;
     }
 
-    .edu-step.is-current .edu-step-name {
-      color: var(--accent);
+    .edu-step:nth-of-type(3) .edu-step-node {
+      animation: edu-node-pulse-3 2.4s ease-in-out infinite;
+    }
+
+    .edu-step:nth-of-type(4) .edu-step-node {
+      animation: edu-node-pulse-4 2.4s ease-in-out infinite;
+    }
+
+    @keyframes edu-node-pulse-1 {
+      0%, 24% { border-color: var(--accent); background: var(--accent); color: #fff; transform: scale(1.12); box-shadow: 0 0 0 5px rgba(224, 122, 95, 0.18); }
+      32%, 100% { border-color: var(--teal); background: var(--card); color: var(--teal); transform: scale(1); box-shadow: 0 4px 10px rgba(20, 33, 61, 0.08); }
+    }
+
+    @keyframes edu-node-pulse-2 {
+      0%, 22% { border-color: var(--teal); background: var(--card); color: var(--teal); transform: scale(1); }
+      30%, 50% { border-color: var(--accent); background: var(--accent); color: #fff; transform: scale(1.12); box-shadow: 0 0 0 5px rgba(224, 122, 95, 0.18); }
+      58%, 100% { border-color: var(--teal); background: var(--card); color: var(--teal); transform: scale(1); }
+    }
+
+    @keyframes edu-node-pulse-3 {
+      0%, 48% { border-color: var(--teal); background: var(--card); color: var(--teal); transform: scale(1); }
+      56%, 76% { border-color: var(--accent); background: var(--accent); color: #fff; transform: scale(1.12); box-shadow: 0 0 0 5px rgba(224, 122, 95, 0.18); }
+      84%, 100% { border-color: var(--teal); background: var(--card); color: var(--teal); transform: scale(1); }
+    }
+
+    @keyframes edu-node-pulse-4 {
+      0%, 74% { border-color: var(--teal); background: var(--card); color: var(--teal); transform: scale(1); }
+      82%, 96% { border-color: var(--accent); background: var(--accent); color: #fff; transform: scale(1.16); box-shadow: 0 0 0 6px rgba(224, 122, 95, 0.24); }
+      100% { border-color: var(--teal); background: var(--card); color: var(--teal); transform: scale(1); }
     }
 
     .edu-step:hover .edu-step-node,
@@ -2246,7 +2338,17 @@
 
       .edu-journey-fill {
         width: 100% !important;
-        transition: none !important;
+        animation: none !important;
+      }
+
+      .edu-car,
+      .edu-step-node {
+        animation: none !important;
+      }
+
+      .edu-car {
+        left: 100% !important;
+        opacity: 1 !important;
       }
 
       .ui-ripple {
@@ -3341,6 +3443,34 @@
         <div class="edu-journey-track">
           <div class="edu-journey-line" aria-hidden="true">
             <div class="edu-journey-fill"></div>
+            <div class="edu-car">
+              <svg viewBox="0 0 56 30" fill="none">
+                <!-- Petites bouffées de vitesse à l'arrière -->
+                <circle class="car-puff" cx="4" cy="21" r="2.2" fill="#94A3B8" opacity="0.6" />
+                <circle class="car-puff" cx="1" cy="18" r="1.5" fill="#CBD5E1" opacity="0.5" />
+                <!-- Faisceau phare avant -->
+                <path d="M51 17 L56 14.5 V20.5 Z" fill="#FDE68A" opacity="0.7" />
+                <!-- Carrosserie moderne -->
+                <path d="M10 19 L14 11 C15.5 8.5 18 7.5 21 7.5 H32 C35.5 7.5 38 9 40 12 L46 14 C49 14.8 51 16.5 51 19 V21.5 C51 22.8 50 23.5 48.5 23.5 H11.5 C10 23.5 9 22.5 9 21 V19.5 Z" fill="#E07A5F" stroke="#14213D" stroke-width="1.4" stroke-linejoin="round" />
+                <!-- Vitres -->
+                <path d="M17.5 13.5 L20.2 9.8 H27 V13.5 Z" fill="#7FC4CE" />
+                <path d="M29 9.8 H33.5 C35 9.8 36.2 10.7 37.5 13.5 H29 Z" fill="#E2F1F3" />
+                <!-- Phare avant et feu arrière -->
+                <rect x="48.5" y="16.2" width="2.8" height="2.6" rx="1" fill="#FEF08A" />
+                <rect x="9.2" y="16.5" width="2.2" height="2.6" rx="0.8" fill="#14213D" />
+                <!-- Roues animées -->
+                <g class="car-wheel">
+                  <circle cx="18.5" cy="23.5" r="4.3" fill="#14213D" />
+                  <circle cx="18.5" cy="23.5" r="1.8" fill="#E2E8F0" />
+                  <line x1="18.5" y1="21.2" x2="18.5" y2="25.8" stroke="#1F5F6B" stroke-width="1" />
+                </g>
+                <g class="car-wheel">
+                  <circle cx="41.5" cy="23.5" r="4.3" fill="#14213D" />
+                  <circle cx="41.5" cy="23.5" r="1.8" fill="#E2E8F0" />
+                  <line x1="41.5" y1="21.2" x2="41.5" y2="25.8" stroke="#1F5F6B" stroke-width="1" />
+                </g>
+              </svg>
+            </div>
           </div>
           <button type="button" class="edu-step" data-edu-target="edu-bac">
             <span class="edu-step-node">Bac</span>
@@ -3804,94 +3934,14 @@
     (function () {
       var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-      /* Défilé continuel du parcours académique (actif uniquement sur la section Formation) */
-      var formationSection = document.getElementById('formation');
-      var journey = document.getElementById('edu-journey');
-      var journeyFill = journey ? journey.querySelector('.edu-journey-fill') : null;
+      /* Clic sur les étapes du parcours académique */
       var stepBtns = Array.prototype.slice.call(document.querySelectorAll('.edu-step'));
       var eduItems = Array.prototype.slice.call(document.querySelectorAll('.edu-item'));
-      var eduTimer = null;
-      var eduIndex = 0;
-      var eduInView = false;
-      var eduHover = false;
 
-      function renderEduStep(idx, instant) {
-        if (!journeyFill || !stepBtns.length) return;
-        var pct = (idx / (stepBtns.length - 1)) * 100;
-        if (instant) {
-          journeyFill.classList.add('is-resetting');
-          journeyFill.style.width = pct + '%';
-          journeyFill.offsetWidth;
-          journeyFill.classList.remove('is-resetting');
-        } else {
-          journeyFill.style.width = pct + '%';
-        }
-        stepBtns.forEach(function (b, i) {
-          b.classList.toggle('is-passed', i < idx);
-          b.classList.toggle('is-current', i === idx);
-        });
-      }
-
-      function stopEduLoop() {
-        if (eduTimer) {
-          clearTimeout(eduTimer);
-          eduTimer = null;
-        }
-      }
-
-      function scheduleEduTick() {
-        stopEduLoop();
-        if (reduceMotion || !eduInView || eduHover || !stepBtns.length) return;
-        var delay = eduIndex === stepBtns.length - 1 ? 2100 : 1250;
-        eduTimer = setTimeout(function () {
-          if (!eduInView || eduHover) return;
-          if (eduIndex >= stepBtns.length - 1) {
-            eduIndex = 0;
-            renderEduStep(0, true);
-          } else {
-            eduIndex += 1;
-            renderEduStep(eduIndex, false);
-          }
-          scheduleEduTick();
-        }, delay);
-      }
-
-      if (journey && formationSection && stepBtns.length) {
-        if (reduceMotion || !('IntersectionObserver' in window)) {
-          renderEduStep(stepBtns.length - 1, true);
-        } else {
-          renderEduStep(0, true);
-          var jio = new IntersectionObserver(function (entries) {
-            entries.forEach(function (entry) {
-              eduInView = entry.isIntersecting;
-              if (eduInView) {
-                eduIndex = 0;
-                renderEduStep(0, true);
-                scheduleEduTick();
-              } else {
-                stopEduLoop();
-              }
-            });
-          }, { threshold: 0.15 });
-          jio.observe(formationSection);
-
-          journey.addEventListener('mouseenter', function () {
-            eduHover = true;
-            stopEduLoop();
-          });
-          journey.addEventListener('mouseleave', function () {
-            eduHover = false;
-            scheduleEduTick();
-          });
-        }
-      }
-
-      stepBtns.forEach(function (btn, idx) {
+      stepBtns.forEach(function (btn) {
         btn.addEventListener('click', function () {
           var targetId = btn.getAttribute('data-edu-target');
           var targetEl = document.getElementById(targetId);
-          eduIndex = idx;
-          renderEduStep(idx, false);
           stepBtns.forEach(function (b) { b.classList.remove('is-selected'); });
           btn.classList.add('is-selected');
           eduItems.forEach(function (item) { item.classList.remove('is-focused'); });

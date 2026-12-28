@@ -4,8 +4,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Wendpanga Kizito Bagré — Portfolio</title>
-  <meta name="claude:search"
+  <title>Wendpanga Kizito Bagré | Portfolio</title>
+  <meta name="description"
     content="Portfolio de Wendpanga Kizito Bagré, ingénieur de Ouagadougou en réseaux informatiques et multimédia, systèmes embarqués, IoT et fabrication numérique. Expérience FabLab ODC, projets ESP32 et IA embarquée, formation, certifications Coursera et compétences en support IT.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -1954,6 +1954,301 @@
         padding: 1.05rem 1.1rem;
       }
     }
+
+    /* Logos universitaires dans la section Formation */
+    .edu-head-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 1rem;
+      margin-bottom: 0.7rem;
+    }
+
+    .edu-logo-box {
+      width: 64px;
+      height: 64px;
+      flex: 0 0 64px;
+      border-radius: 14px;
+      background: #FFFFFF;
+      border: 1px solid var(--line);
+      padding: 6px;
+      display: grid;
+      place-items: center;
+      box-shadow: 0 4px 12px rgba(20, 33, 61, 0.06);
+      overflow: hidden;
+      transition: transform 0.28s ease, box-shadow 0.28s ease;
+    }
+
+    .edu-card:hover .edu-logo-box {
+      transform: scale(1.05);
+      box-shadow: 0 8px 18px rgba(20, 33, 61, 0.1);
+    }
+
+    .edu-logo-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+    }
+
+    .edu-logo-box svg {
+      width: 42px;
+      height: 42px;
+    }
+
+    .edu-head-text {
+      flex: 1 1 auto;
+      min-width: 0;
+    }
+
+    /* Parcours animé du Baccalauréat au Master */
+    .edu-journey {
+      position: relative;
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 1.15rem 1.35rem 1.2rem;
+      margin-bottom: 1.75rem;
+      box-shadow: 0 8px 24px rgba(20, 33, 61, 0.05);
+    }
+
+    .edu-journey-label {
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--muted);
+      margin: 0 0 1rem;
+      letter-spacing: 0.01em;
+    }
+
+    .edu-journey-track {
+      position: relative;
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 0.5rem;
+      align-items: start;
+    }
+
+    .edu-journey-line {
+      position: absolute;
+      left: 12%;
+      right: 12%;
+      top: 17px;
+      height: 4px;
+      border-radius: 999px;
+      background: var(--line);
+      overflow: hidden;
+      z-index: 1;
+    }
+
+    .edu-journey-fill {
+      width: 0%;
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--teal) 0%, var(--accent) 100%);
+      transition: width 1.35s cubic-bezier(.22, 1, .36, 1);
+    }
+
+    .edu-journey.is-animated .edu-journey-fill {
+      width: 100%;
+    }
+
+    .edu-step {
+      position: relative;
+      z-index: 2;
+      background: transparent;
+      border: 0;
+      padding: 0.1rem 0.25rem;
+      text-align: center;
+      cursor: pointer;
+      font-family: var(--sans);
+      color: var(--ink);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.35rem;
+    }
+
+    .edu-step-node {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: var(--card);
+      border: 2.5px solid var(--line);
+      color: var(--muted);
+      font-family: var(--serif);
+      font-size: 0.78rem;
+      font-weight: 700;
+      display: grid;
+      place-items: center;
+      box-shadow: 0 4px 10px rgba(20, 33, 61, 0.08);
+      transition: transform 0.28s ease, border-color 0.35s ease, background-color 0.35s ease, color 0.35s ease;
+    }
+
+    .edu-journey.is-animated .edu-step-node {
+      border-color: var(--teal);
+      color: var(--teal);
+    }
+
+    .edu-journey.is-animated .edu-step:nth-of-type(1) .edu-step-node {
+      transition-delay: 0.1s;
+    }
+
+    .edu-journey.is-animated .edu-step:nth-of-type(2) .edu-step-node {
+      transition-delay: 0.38s;
+    }
+
+    .edu-journey.is-animated .edu-step:nth-of-type(3) .edu-step-node {
+      transition-delay: 0.68s;
+    }
+
+    .edu-journey.is-animated .edu-step:nth-of-type(4) .edu-step-node {
+      transition-delay: 0.98s;
+      border-color: var(--accent);
+      background: var(--accent);
+      color: #fff;
+    }
+
+    .edu-step:hover .edu-step-node,
+    .edu-step.is-selected .edu-step-node {
+      transform: scale(1.12);
+      border-color: var(--accent);
+      background: var(--accent);
+      color: #fff;
+    }
+
+    .edu-step-year {
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--accent);
+      line-height: 1;
+    }
+
+    .edu-step-name {
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1.2;
+    }
+
+    .edu-step-sub {
+      font-size: 0.74rem;
+      color: var(--muted);
+      line-height: 1.2;
+    }
+
+    .edu-item.is-focused .edu-card {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(224, 122, 95, 0.22), 0 16px 34px rgba(20, 33, 61, 0.11);
+    }
+
+    /* Animations générales légères (survol, apparition et clic) */
+    .btn,
+    .stat,
+    .project,
+    .certs li,
+    .langs div,
+    .chips li,
+    .domains li {
+      transition: transform 0.22s cubic-bezier(.22, 1, .36, 1),
+        box-shadow 0.22s ease,
+        border-color 0.22s ease,
+        background-color 0.22s ease,
+        color 0.22s ease;
+    }
+
+    .btn:hover,
+    .stat:hover,
+    .project:hover,
+    .certs li:hover,
+    .langs div:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 10px 24px rgba(20, 33, 61, 0.08);
+    }
+
+    .chips li:hover,
+    .domains li:hover {
+      transform: translateY(-2px);
+    }
+
+    .btn:active,
+    .nav a:active,
+    .project:active,
+    .edu-card:active,
+    .exp-pillar:active,
+    .exp-trans-card:active,
+    .certs li:active,
+    .cert-pdf-btn:active,
+    .edu-step:active {
+      transform: scale(0.985);
+    }
+
+    .reveal-el {
+      opacity: 0;
+      transform: translateY(14px);
+      transition: opacity 0.48s cubic-bezier(.22, 1, .36, 1),
+        transform 0.48s cubic-bezier(.22, 1, .36, 1);
+    }
+
+    .reveal-el.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Onde légère au clic */
+    .ripple-host {
+      position: relative;
+      overflow: hidden;
+    }
+
+    .ui-ripple {
+      position: absolute;
+      border-radius: 50%;
+      pointer-events: none;
+      transform: scale(0);
+      background: rgba(224, 122, 95, 0.22);
+      animation: ui-ripple-wave 0.55s cubic-bezier(.22, 1, .36, 1) forwards;
+      z-index: 10;
+    }
+
+    @keyframes ui-ripple-wave {
+      to {
+        transform: scale(2.4);
+        opacity: 0;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .edu-journey-track {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 0.9rem 0.5rem;
+      }
+
+      .edu-journey-line {
+        display: none;
+      }
+
+      .edu-logo-box {
+        width: 52px;
+        height: 52px;
+        flex-basis: 52px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .reveal-el {
+        opacity: 1 !important;
+        transform: none !important;
+        transition: none !important;
+      }
+
+      .edu-journey-fill {
+        width: 100% !important;
+        transition: none !important;
+      }
+
+      .ui-ripple {
+        display: none !important;
+      }
+    }
   </style>
 </head>
 
@@ -2607,7 +2902,7 @@
           </ul>
         </li>
         <li>
-          <span class="when">2019 – 2020 (déc. – mars)</span><br>
+          <span class="when">2019 à 2020 (déc. à mars)</span><br>
           <span class="org">Formateur, WAKATLAB</span>
           <ul>
             <li><strong>JERRY SCHOOL :</strong> formation d'enfants du primaire au montage d'ordinateurs fonctionnels à
@@ -2887,25 +3182,61 @@
 
     <section id="formation">
       <h2>Formation</h2>
+
+      <!-- Parcours animé du Baccalauréat au Master -->
+      <div class="edu-journey" id="edu-journey" aria-label="Progression académique du Baccalauréat au Master 2">
+        <p class="edu-journey-label">Progression académique, du baccalauréat au diplôme d'ingénieur</p>
+        <div class="edu-journey-track">
+          <div class="edu-journey-line" aria-hidden="true">
+            <div class="edu-journey-fill"></div>
+          </div>
+          <button type="button" class="edu-step" data-edu-target="edu-bac">
+            <span class="edu-step-node">Bac</span>
+            <span class="edu-step-year">2015</span>
+            <span class="edu-step-name">Bac série D</span>
+            <span class="edu-step-sub">Lycée Bogodogo</span>
+          </button>
+          <button type="button" class="edu-step" data-edu-target="edu-licence">
+            <span class="edu-step-node">L3</span>
+            <span class="edu-step-year">2019</span>
+            <span class="edu-step-name">Licence (16/20)</span>
+            <span class="edu-step-sub">CERCO Burkina</span>
+          </button>
+          <button type="button" class="edu-step" data-edu-target="edu-m1">
+            <span class="edu-step-node">M1</span>
+            <span class="edu-step-year">2020</span>
+            <span class="edu-step-name">Master 1</span>
+            <span class="edu-step-sub">CERCO Burkina</span>
+          </button>
+          <button type="button" class="edu-step" data-edu-target="edu-m2">
+            <span class="edu-step-node">M2</span>
+            <span class="edu-step-year">2025</span>
+            <span class="edu-step-name">Master 2 (18/20)</span>
+            <span class="edu-step-sub">IST Ouagadougou</span>
+          </button>
+        </div>
+      </div>
+
       <ol class="edu-timeline">
-        <li class="edu-item is-honors">
+        <li class="edu-item is-honors" id="edu-m2">
           <span class="edu-dot" aria-hidden="true"></span>
           <article class="edu-card">
             <div class="edu-top">
               <div class="edu-meta-left">
                 <span class="edu-year">2025</span>
-                <span class="edu-level">Bac+5 · Ingénieur de conception</span>
+                <span class="edu-level">Bac+5, Ingénieur de conception</span>
               </div>
-              <span class="edu-school">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <path d="M22 10v6M2 10l10-5 10 5-10 5z"/>
-                  <path d="M6 12v5c3 3 9 3 12 0v-5"/>
-                </svg>
-                IST · Ouagadougou
-              </span>
+              <span class="edu-school">IST, Ouagadougou</span>
             </div>
-            <h3>Master 2 — Réseaux informatiques et multimédia</h3>
-            <p class="edu-degree-sub">Diplôme d'ingénieur de conception</p>
+            <div class="edu-head-row">
+              <div class="edu-logo-box">
+                <img src="logos/ist.jpg" alt="Logo Institut Supérieur de Technologies (IST)">
+              </div>
+              <div class="edu-head-text">
+                <h3>Master 2 : Réseaux informatiques et multimédia</h3>
+                <p class="edu-degree-sub">Institut Supérieur de Technologies (IST)</p>
+              </div>
+            </div>
             <div class="edu-badges">
               <span class="edu-grade">Moyenne : <b>18 / 20</b></span>
               <span class="edu-honor">
@@ -2924,13 +3255,13 @@
                   <line x1="16" y1="17" x2="8" y2="17"/>
                 </svg>
               </span>
-              <p><strong>Mémoire — LaafiaScope :</strong> conception d'un dispositif d'auscultation intelligent et
+              <p><strong>Mémoire (LaafiaScope) :</strong> conception d'un dispositif d'auscultation intelligent et
                 connecté pour l'aide au diagnostic pulmonaire.</p>
             </div>
           </article>
         </li>
 
-        <li class="edu-item">
+        <li class="edu-item" id="edu-m1">
           <span class="edu-dot" aria-hidden="true"></span>
           <article class="edu-card">
             <div class="edu-top">
@@ -2938,37 +3269,39 @@
                 <span class="edu-year">2020</span>
                 <span class="edu-level">Bac+4</span>
               </div>
-              <span class="edu-school">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <path d="M22 10v6M2 10l10-5 10 5-10 5z"/>
-                  <path d="M6 12v5c3 3 9 3 12 0v-5"/>
-                </svg>
-                CERCO Burkina
-              </span>
+              <span class="edu-school">CERCO Burkina</span>
             </div>
-            <h3>Master 1 — Ingénierie des systèmes d'information</h3>
-            <p class="edu-degree-sub" style="margin-bottom:0;">Option conduite de projets informatiques</p>
+            <div class="edu-head-row" style="margin-bottom:0;">
+              <div class="edu-logo-box">
+                <img src="logos/cerco.webp" alt="Logo Institut CERCO Burkina">
+              </div>
+              <div class="edu-head-text">
+                <h3>Master 1 : Ingénierie des systèmes d'information</h3>
+                <p class="edu-degree-sub" style="margin-bottom:0;">Option conduite de projets informatiques, CERCO Burkina</p>
+              </div>
+            </div>
           </article>
         </li>
 
-        <li class="edu-item is-honors">
+        <li class="edu-item is-honors" id="edu-licence">
           <span class="edu-dot" aria-hidden="true"></span>
           <article class="edu-card">
             <div class="edu-top">
               <div class="edu-meta-left">
                 <span class="edu-year">2019</span>
-                <span class="edu-level">Bac+3 · Ingénieur de travaux</span>
+                <span class="edu-level">Bac+3, Ingénieur de travaux</span>
               </div>
-              <span class="edu-school">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <path d="M22 10v6M2 10l10-5 10 5-10 5z"/>
-                  <path d="M6 12v5c3 3 9 3 12 0v-5"/>
-                </svg>
-                CERCO Burkina
-              </span>
+              <span class="edu-school">CERCO Burkina</span>
             </div>
-            <h3>Licence — Informatique industrielle et maintenance</h3>
-            <p class="edu-degree-sub">Diplôme d'ingénieur de travaux</p>
+            <div class="edu-head-row">
+              <div class="edu-logo-box">
+                <img src="logos/cerco.webp" alt="Logo Institut CERCO Burkina">
+              </div>
+              <div class="edu-head-text">
+                <h3>Licence : Informatique industrielle et maintenance</h3>
+                <p class="edu-degree-sub">Institut CERCO Burkina</p>
+              </div>
+            </div>
             <div class="edu-badges">
               <span class="edu-grade">Moyenne : <b>16 / 20</b></span>
               <span class="edu-honor">
@@ -2993,7 +3326,7 @@
           </article>
         </li>
 
-        <li class="edu-item">
+        <li class="edu-item" id="edu-bac">
           <span class="edu-dot" aria-hidden="true"></span>
           <article class="edu-card">
             <div class="edu-top">
@@ -3001,15 +3334,20 @@
                 <span class="edu-year">2015</span>
                 <span class="edu-level">Série scientifique</span>
               </div>
-              <span class="edu-school">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <path d="M22 10v6M2 10l10-5 10 5-10 5z"/>
-                  <path d="M6 12v5c3 3 9 3 12 0v-5"/>
-                </svg>
-                Lycée Bogodogo, Ouagadougou
-              </span>
+              <span class="edu-school">Ouagadougou</span>
             </div>
-            <h3 style="margin-bottom:0;">Baccalauréat série D</h3>
+            <div class="edu-head-row" style="margin-bottom:0;">
+              <div class="edu-logo-box" aria-hidden="true">
+                <svg viewBox="0 0 48 48" fill="none">
+                  <path d="M24 5L40 12V24C40 33.5 32.8 40.8 24 44C15.2 40.8 8 33.5 8 24V12L24 5Z" fill="#14213D" stroke="#1F5F6B" stroke-width="2"/>
+                  <text x="24" y="29" text-anchor="middle" fill="#FFFFFF" font-family="Georgia, serif" font-size="14" font-weight="700">LB</text>
+                </svg>
+              </div>
+              <div class="edu-head-text">
+                <h3>Baccalauréat série D</h3>
+                <p class="edu-degree-sub" style="margin-bottom:0;">Lycée Bogodogo, Ouagadougou</p>
+              </div>
+            </div>
           </article>
         </li>
       </ol>
@@ -3044,10 +3382,10 @@
             href="https://www.coursera.org/account/accomplishments/verify/L42TBHJCV6RB">Vérifier le certificat</a>
         </li>
         <li>
-          <h3>Bridge Connect Program 7 — Anglais &amp; compétences numériques (CECR A2-B1)</h3>
-          <span class="when">Ubuntu Knowledge Center · Formation intensive (oct. – déc. 2026)</span>
-          <p class="cert-desc">Attestation de réussite au niveau <em>Lower Intermediate</em> (CEFR A2-B1) — maîtrise de
-            l'anglais professionnel et compétences numériques.</p>
+          <h3>Bridge Connect Program 7 : Anglais &amp; compétences numériques (CECR A2/B1)</h3>
+          <span class="when">Ubuntu Knowledge Center, formation intensive (oct. à déc. 2026)</span>
+          <p class="cert-desc">Attestation de réussite au niveau <em>Lower Intermediate</em> (CEFR A2/B1), maîtrise de
+            l'anglais professionnel et des compétences numériques.</p>
           <a class="cert-pdf-btn" href="certificats/bridge-connect-program-7.pdf" target="_blank" rel="noopener">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
@@ -3075,7 +3413,7 @@
         </div>
         <div class="card">
           <h3>Comité d'organisation</h3>
-          <p class="muted">Next Einstein Forum, 2018 – 2019</p>
+          <p class="muted">Next Einstein Forum, 2018 à 2019</p>
         </div>
         <div class="card">
           <h3>Membre de WakatLab</h3>
@@ -3088,7 +3426,7 @@
       <h2>Langues</h2>
       <div class="langs">
         <div><b>Français</b><span>Écrit et oral</span></div>
-        <div><b>Anglais</b><span>Niveau A2 – B1 (CECR) · <a href="certificats/bridge-connect-program-7.pdf"
+        <div><b>Anglais</b><span>Niveau A2/B1 (CECR), <a href="certificats/bridge-connect-program-7.pdf"
               target="_blank" rel="noopener">Attestation PDF</a></span></div>
         <div><b>Mooré</b><span>Écrit et oral</span></div>
         <div><b>Kassena</b><span>Notions</span></div>
@@ -3266,6 +3604,87 @@
 
       activate(order[0]);
       setAutoPlay(autoPlay);
+    })();
+  </script>
+  <script>
+    (function () {
+      var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      /* Animation du parcours académique (du Baccalauréat au Master 2) */
+      var journey = document.getElementById('edu-journey');
+      var stepBtns = Array.prototype.slice.call(document.querySelectorAll('.edu-step'));
+      var eduItems = Array.prototype.slice.call(document.querySelectorAll('.edu-item'));
+
+      if (journey) {
+        if (reduceMotion || !('IntersectionObserver' in window)) {
+          journey.classList.add('is-animated');
+        } else {
+          var jio = new IntersectionObserver(function (entries) {
+            entries.forEach(function (entry) {
+              if (entry.isIntersecting) {
+                journey.classList.add('is-animated');
+                jio.unobserve(journey);
+              }
+            });
+          }, { threshold: 0.25 });
+          jio.observe(journey);
+        }
+      }
+
+      stepBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var targetId = btn.getAttribute('data-edu-target');
+          var targetEl = document.getElementById(targetId);
+          stepBtns.forEach(function (b) { b.classList.remove('is-selected'); });
+          btn.classList.add('is-selected');
+          eduItems.forEach(function (item) { item.classList.remove('is-focused'); });
+          if (targetEl) {
+            targetEl.classList.add('is-focused');
+            targetEl.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'center' });
+          }
+        });
+      });
+
+      /* Révélation douce au défilement */
+      if (!reduceMotion && 'IntersectionObserver' in window) {
+        var revealTargets = Array.prototype.slice.call(document.querySelectorAll(
+          '.stat, .exp-current, .exp-pillar, .exp-trans-card, .project, .edu-item, .skills .card, .certs li, .langs div, .contact-card'
+        ));
+        revealTargets.forEach(function (el) { el.classList.add('reveal-el'); });
+
+        var rio = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-visible');
+              rio.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.12, rootMargin: '0px 0px -24px 0px' });
+
+        revealTargets.forEach(function (el) { rio.observe(el); });
+      }
+
+      /* Onde légère et tactile au clic sur les éléments interactifs */
+      if (!reduceMotion) {
+        var clickSelector = '.btn, .nav a, .stat, .project, .edu-card, .edu-step, .exp-pillar, .exp-trans-card, .certs li, .langs div, .cert-pdf-btn, .iot-autoplay-btn, .domains li, .chips li';
+        document.addEventListener('click', function (e) {
+          var host = e.target.closest(clickSelector);
+          if (!host) return;
+          host.classList.add('ripple-host');
+          var rect = host.getBoundingClientRect();
+          var size = Math.max(rect.width, rect.height) * 0.65;
+          var wave = document.createElement('span');
+          wave.className = 'ui-ripple';
+          wave.style.width = size + 'px';
+          wave.style.height = size + 'px';
+          wave.style.left = (e.clientX - rect.left - size / 2) + 'px';
+          wave.style.top = (e.clientY - rect.top - size / 2) + 'px';
+          host.appendChild(wave);
+          setTimeout(function () {
+            if (wave.parentNode) wave.parentNode.removeChild(wave);
+          }, 580);
+        });
+      }
     })();
   </script>
 </body>

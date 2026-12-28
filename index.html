@@ -111,12 +111,6 @@ p { margin: 0 0 1rem; max-width: 46em; }
 }
 .btn.solid { background: var(--teal); color: #fff; }
 .btn:hover { background: var(--teal); color: #fff; }
-.signal { width: 100%; max-width: 720px; height: auto; display: block; margin-top: 2.5rem; color: var(--ink); }
-.signal text { font-family: var(--sans); font-size: 15px; fill: var(--ink); }
-.signal .node { fill: var(--card); stroke: var(--teal); stroke-width: 2; }
-.signal .wire { stroke: var(--teal); stroke-width: 2; fill: none; stroke-dasharray: 6 8; animation: flow 1.2s linear infinite; }
-@keyframes flow { to { stroke-dashoffset: -14; } }
-.signal .pulse { fill: var(--accent); }
 
 /* Stats */
 .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 1rem; margin-top: 2.5rem; }
@@ -186,23 +180,7 @@ footer { color: var(--muted); font-size: .9rem; padding: 2rem 0 0; border-top: 1
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .signal .pulse, .signal .wire { animation: none; }
-  .signal .pulse { display: none; }
   .nav a { transition: none; }
-}
-
-/* Schéma IoT animé */
-.signal .card-node { fill: var(--card); stroke: var(--line); stroke-width: 1.5; }
-.signal .icon { fill: none; stroke: var(--teal); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-.signal .track { stroke: var(--line); stroke-width: 2; stroke-dasharray: 3 5; fill: none; }
-.signal .flow { fill: var(--accent); }
-.signal .ring { fill: none; stroke: var(--accent); stroke-width: 1.5; }
-.signal .led { fill: var(--accent); }
-.signal .lbl { fill: var(--ink); font: 600 15px var(--sans); text-anchor: middle; }
-.signal .sub { fill: var(--muted); font: 12px var(--sans); text-anchor: middle; }
-@media (prefers-reduced-motion: reduce) {
-  .signal .flow { display: none; }
-  .signal animate { display: none; }
 }
 
 /* Diplômes et domaines */
@@ -213,47 +191,215 @@ footer { color: var(--muted); font-size: .9rem; padding: 2rem 0 0; border-top: 1
 .domains { list-style: none; padding: 0; margin: 1.3rem 0 0; display: flex; flex-wrap: wrap; gap: .6rem; }
 .domains li { color: #fff; font-weight: 600; font-size: .92rem; padding: .55rem 1.05rem; border-radius: 10px; background: var(--primary); }
 
-/* Schéma IoT : style sobre */
-.signal { max-width: 760px; }
-.signal .card-node { fill: var(--card); stroke: var(--line); stroke-width: 1.2; filter: drop-shadow(0 8px 18px rgba(20,33,61,.08)); }
-.signal .icon { fill: none; stroke: var(--primary); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-.signal .track { stroke: var(--line); stroke-width: 2; stroke-dasharray: 2 6; stroke-linecap: round; fill: none; }
-.signal .track-back { stroke: var(--line); stroke-width: 2; stroke-dasharray: 2 6; stroke-linecap: round; fill: none; }
-.signal .pk-fwd { fill: var(--accent); }
-.signal .pk-back { fill: var(--primary); }
-.signal .ring { fill: none; stroke: var(--accent); stroke-width: 1.4; }
-.signal .led { fill: var(--accent); }
-.signal .lbl { fill: var(--ink); font: 600 15px var(--sans); text-anchor: middle; }
-.signal .sub { fill: var(--muted); font: 12px var(--sans); text-anchor: middle; }
-@media (prefers-reduced-motion: reduce) {
-  .signal animate, .signal animateMotion, .signal animateTransform { display: none; }
-  .signal rect[class^="pk-"] { display: none; }
+/* ===== Schéma IoT animé : version 4 étapes + Base de données ===== */
+.iot-flow {
+  margin-top: 2.5rem;
+  max-width: 900px;
 }
 
-/* Schéma IoT : version enrichie */
-.signal .node { cursor: pointer; outline: none; fill: none; stroke: none; stroke-width: 0; }
-.signal .node text { stroke: none; paint-order: normal; }
-.signal .card-node { fill: var(--card); stroke: var(--line); stroke-width: 1.2; filter: drop-shadow(0 10px 22px rgba(20,33,61,.09)); transition: stroke .3s ease, stroke-width .3s ease; }
-.signal .node:hover .card-node, .signal .node:focus-visible .card-node, .signal .node.active .card-node { stroke: var(--accent); stroke-width: 2; }
-.signal .node:focus-visible .card-node { stroke-dasharray: 4 4; }
-.signal .wave { fill: none; stroke: var(--accent); stroke-width: 1.6; stroke-linecap: round; }
-.signal .track, .signal .track-back { stroke: var(--line); stroke-width: 2; stroke-linecap: round; stroke-dasharray: 6 8; fill: none; animation: sig-dash 1.2s linear infinite; }
-.signal .track-back { animation-direction: reverse; }
-@keyframes sig-dash { to { stroke-dashoffset: -14; } }
-.signal .glow-fwd { fill: var(--accent); opacity: .22; }
-.signal .core-fwd { fill: var(--accent); }
-.signal .glow-back { fill: var(--primary); opacity: .22; }
-.signal .core-back { fill: var(--primary); }
-.signal .icon { fill: none; stroke: var(--primary); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-.signal .led { fill: var(--accent); }
-.signal .lbl { fill: var(--ink); font: 600 15px var(--sans); text-anchor: middle; }
-.signal .sub { fill: var(--muted); font: 12px var(--sans); text-anchor: middle; }
-.sig-caption { margin: 1.2rem 0 0; min-height: 2.8em; color: var(--muted); font-size: 1rem; max-width: 40em; }
-.sig-caption strong { color: var(--ink); font-weight: 700; }
+.iot-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.25rem;
+  margin-bottom: 1rem;
+  font-size: 0.88rem;
+  color: var(--muted);
+}
+.iot-legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+.iot-legend .dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  display: inline-block;
+}
+.iot-legend .dot.data {
+  background: var(--accent);
+  box-shadow: 0 0 8px rgba(224, 122, 95, 0.7);
+}
+.iot-legend .dot.cmd {
+  background: var(--primary);
+  box-shadow: 0 0 8px rgba(31, 95, 107, 0.7);
+}
+
+.iot-stage {
+  display: grid;
+  grid-template-columns: 1fr 56px 1fr 56px 1fr 56px 1fr;
+  align-items: center;
+  gap: 0;
+}
+
+.iot-card {
+  position: relative;
+  background: var(--card);
+  border: 1.5px solid var(--line);
+  border-radius: 20px;
+  padding: 1.15rem 0.9rem 1rem;
+  text-align: center;
+  cursor: pointer;
+  outline: none;
+  box-shadow: 0 10px 26px rgba(20, 33, 61, 0.08);
+  transition: transform 0.35s cubic-bezier(.22, 1, .36, 1),
+              border-color 0.3s ease,
+              box-shadow 0.35s ease;
+  animation: iot-float 5s ease-in-out infinite;
+}
+.iot-card:nth-of-type(2) { animation-delay: -1.2s; }
+.iot-card:nth-of-type(3) { animation-delay: -2.4s; }
+.iot-card:nth-of-type(4) { animation-delay: -3.6s; }
+
+@keyframes iot-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+
+.iot-card:hover,
+.iot-card:focus-visible,
+.iot-card.active {
+  border-color: var(--accent);
+  box-shadow: 0 16px 34px rgba(224, 122, 95, 0.18), 0 0 0 3px rgba(224, 122, 95, 0.14);
+  transform: translateY(-8px) scale(1.03);
+  animation-play-state: paused;
+}
+
+.iot-badge {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--accent);
+  animation: iot-pulse 1.8s ease-out infinite;
+}
+.iot-card[data-step="bdd"] .iot-badge { background: var(--primary); }
+.iot-card[data-step="passerelle"] .iot-badge { animation-delay: 0.45s; }
+.iot-card[data-step="bdd"] .iot-badge { animation-delay: 0.9s; }
+.iot-card[data-step="application"] .iot-badge { animation-delay: 1.35s; }
+
+@keyframes iot-pulse {
+  0% { box-shadow: 0 0 0 0 rgba(224, 122, 95, 0.65); }
+  70% { box-shadow: 0 0 0 9px rgba(224, 122, 95, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(224, 122, 95, 0); }
+}
+
+.iot-img-wrap {
+  position: relative;
+  width: 84px;
+  height: 84px;
+  margin: 0 auto 0.65rem;
+  display: grid;
+  place-items: center;
+}
+.iot-img-wrap::before {
+  content: "";
+  position: absolute;
+  inset: 4px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(224, 122, 95, 0.18) 0%, transparent 70%);
+  opacity: 0.7;
+  transition: transform 0.35s ease, opacity 0.35s ease;
+}
+.iot-card:hover .iot-img-wrap::before,
+.iot-card.active .iot-img-wrap::before {
+  transform: scale(1.25);
+  opacity: 1;
+}
+.iot-img-wrap img {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  filter: drop-shadow(0 6px 10px rgba(20, 33, 61, 0.12));
+  transition: transform 0.35s ease;
+}
+.iot-card:hover .iot-img-wrap img,
+.iot-card.active .iot-img-wrap img {
+  transform: scale(1.08);
+}
+
+.iot-card h3 {
+  font-size: 1rem;
+  margin: 0;
+  color: var(--ink);
+  font-weight: 700;
+}
+.iot-card p {
+  font-size: 0.82rem;
+  color: var(--muted);
+  margin: 0.2rem 0 0;
+  line-height: 1.3;
+}
+
+/* Flèches illustratives animées */
+.iot-arrow {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 10px;
+  padding: 0 2px;
+}
+.iot-arrow svg {
+  width: 100%;
+  height: 18px;
+  overflow: visible;
+}
+.iot-arrow .line-fwd {
+  stroke: var(--accent);
+  stroke-width: 2.2;
+  stroke-dasharray: 5 5;
+  stroke-linecap: round;
+  animation: arrow-dash 0.9s linear infinite;
+}
+.iot-arrow .line-back {
+  stroke: var(--primary);
+  stroke-width: 2.2;
+  stroke-dasharray: 5 5;
+  stroke-linecap: round;
+  animation: arrow-dash-rev 1.1s linear infinite;
+}
+@keyframes arrow-dash { to { stroke-dashoffset: -20; } }
+@keyframes arrow-dash-rev { to { stroke-dashoffset: 20; } }
+
+.iot-arrow .pkt-fwd { fill: var(--accent); }
+.iot-arrow .pkt-back { fill: var(--primary); }
+
+.sig-caption {
+  margin: 1.1rem 0 0;
+  min-height: 2.8em;
+  color: var(--muted);
+  font-size: 0.98rem;
+  max-width: 52em;
+  padding: 0.65rem 1rem;
+  background: var(--card);
+  border-left: 3px solid var(--accent);
+  border-radius: 0 10px 10px 0;
+  transition: opacity 0.2s ease;
+}
+.sig-caption strong { color: var(--ink); }
+
+/* Responsive mobile */
+@media (max-width: 780px) {
+  .iot-stage {
+    grid-template-columns: 1fr;
+    gap: 0.25rem;
+  }
+  .iot-arrow {
+    width: 48px;
+    margin: 0 auto;
+    transform: rotate(90deg);
+    padding: 8px 0;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .signal animate, .signal animateMotion, .signal animateTransform, .signal .track, .signal .track-back { animation: none !important; }
-  .signal .pk { display: none; }
-  .signal .notif { display: none; }
+  .iot-card, .iot-badge, .iot-arrow .line-fwd, .iot-arrow .line-back {
+    animation: none !important;
+  }
+  .iot-arrow animateMotion, .iot-arrow animate { display: none; }
 }
 </style>
 </head>
@@ -262,7 +408,7 @@ footer { color: var(--muted); font-size: .9rem; padding: 2rem 0 0; border-top: 1
 <aside class="side" aria-label="Navigation du portfolio">
   <div>
     <p class="brand">Wendpanga<br>Kizito Bagré</p>
-    <p class="role">Ingénieur réseaux, systèmes embarqués & IoT</p>
+    <p class="role">Ingénieur réseaux, systèmes embarqués &amp; IoT</p>
   </div>
   <nav class="nav" aria-label="Sections">
     <a href="#accueil">Accueil</a>
@@ -285,137 +431,141 @@ footer { color: var(--muted); font-size: .9rem; padding: 2rem 0 0; border-top: 1
 
 <section id="accueil" class="hero">
   <div class="hero-top">
-  <div class="hero-text">
-  <h1>Wendpanga Kizito Bagré</h1>
-  <div class="degrees">
-    <p><span>Ingénieur de conception</span> en réseau informatique et multimédia <em>Bac+5</em></p>
-    <p><span>Ingénieur de travaux</span> en informatique industrielle et maintenance <em>Bac+3</em></p>
+    <div class="hero-text">
+      <h1>Wendpanga Kizito Bagré</h1>
+      <div class="degrees">
+        <p><span>Ingénieur de conception</span> en réseau informatique et multimédia <em>Bac+5</em></p>
+        <p><span>Ingénieur de travaux</span> en informatique industrielle et maintenance <em>Bac+3</em></p>
+      </div>
+      <ul class="domains" aria-label="Domaines d'expertise">
+        <li>Support IT</li>
+        <li>Réseau informatique</li>
+        <li>Systèmes embarqués</li>
+        <li>IoT</li>
+        <li>Électronique</li>
+        <li>Fabrication numérique</li>
+        <li>Multimédia</li>
+      </ul>
+      <p class="lead">Je conçois des solutions qui relient capteurs, réseaux et utilisateurs, du prototype à la mise en service. Support technique, maintenance, électronique embarquée et fabrication numérique : une approche à la fois technique et pédagogique, au service des équipes.</p>
+      <div class="cta">
+        <a class="btn solid" href="mailto:kizitobagre54@gmail.com">Me contacter</a>
+        <a class="btn" href="https://wa.me/22660196163" target="_blank" rel="noopener">Me contacter sur WhatsApp</a>
+      </div>
+    </div>
+    <img class="avatar" src="photo.jpg" alt="Photo de Wendpanga Kizito Bagré">
   </div>
-  <ul class="domains" aria-label="Domaines d'expertise">
-    <li>Support IT</li>
-    <li>Réseau informatique</li>
-    <li>Systèmes embarqués</li>
-    <li>IoT</li>
-    <li>Électronique</li>
-    <li>Fabrication numérique</li>
-    <li>Multimédia</li>
-  </ul>
-  <p class="lead">Je conçois des solutions qui relient capteurs, réseaux et utilisateurs, du prototype à la mise en service. Support technique, maintenance, électronique embarquée et fabrication numérique : une approche à la fois technique et pédagogique, au service des équipes.</p>
-  <div class="cta">
-    <a class="btn solid" href="mailto:kizitobagre54@gmail.com">Me contacter</a>
-    <a class="btn" href="https://wa.me/22660196163" target="_blank" rel="noopener">Me contacter sur WhatsApp</a>
+
+  <div class="iot-flow" aria-label="Architecture IoT interactive">
+    <div class="iot-legend">
+      <span><i class="dot data"></i> Flux de données (mesures → stockage → affichage)</span>
+      <span><i class="dot cmd"></i> Commandes &amp; alertes (retour)</span>
+    </div>
+
+    <div class="iot-stage">
+      <!-- 1. Capteur -->
+      <div class="iot-card" tabindex="0" role="button" data-step="capteur" aria-label="Capteur">
+        <span class="iot-badge" aria-hidden="true"></span>
+        <div class="iot-img-wrap">
+          <img src="images/capteur.png" alt="Capteur IoT">
+        </div>
+        <h3>Capteur</h3>
+        <p>ESP32 · Mesures</p>
+      </div>
+
+      <!-- Flèche 1 -->
+      <div class="iot-arrow" aria-hidden="true">
+        <svg viewBox="0 0 56 18">
+          <defs>
+            <marker id="arr-fwd" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+              <path d="M0,1 L9,5 L0,9 Z" fill="#E07A5F"/>
+            </marker>
+          </defs>
+          <line class="line-fwd" x1="2" y1="9" x2="48" y2="9" marker-end="url(#arr-fwd)"/>
+          <circle class="pkt-fwd" r="3.2">
+            <animateMotion dur="1.4s" repeatCount="indefinite" path="M2,9 L48,9"/>
+          </circle>
+        </svg>
+        <svg viewBox="0 0 56 18">
+          <defs>
+            <marker id="arr-back" viewBox="0 0 10 10" refX="2" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+              <path d="M10,1 L1,5 L10,9 Z" fill="#1F5F6B"/>
+            </marker>
+          </defs>
+          <line class="line-back" x1="8" y1="9" x2="54" y2="9" marker-start="url(#arr-back)"/>
+          <circle class="pkt-back" r="3">
+            <animateMotion dur="1.8s" begin="0.5s" repeatCount="indefinite" path="M54,9 L8,9"/>
+          </circle>
+        </svg>
+      </div>
+
+      <!-- 2. Passerelle -->
+      <div class="iot-card" tabindex="0" role="button" data-step="passerelle" aria-label="Passerelle">
+        <span class="iot-badge" aria-hidden="true"></span>
+        <div class="iot-img-wrap">
+          <img src="images/passerelle.png" alt="Passerelle réseau">
+        </div>
+        <h3>Passerelle</h3>
+        <p>MQTT · LoRaWAN</p>
+      </div>
+
+      <!-- Flèche 2 -->
+      <div class="iot-arrow" aria-hidden="true">
+        <svg viewBox="0 0 56 18">
+          <line class="line-fwd" x1="2" y1="9" x2="48" y2="9" marker-end="url(#arr-fwd)"/>
+          <circle class="pkt-fwd" r="3.2">
+            <animateMotion dur="1.4s" begin="0.35s" repeatCount="indefinite" path="M2,9 L48,9"/>
+          </circle>
+        </svg>
+        <svg viewBox="0 0 56 18">
+          <line class="line-back" x1="8" y1="9" x2="54" y2="9" marker-start="url(#arr-back)"/>
+          <circle class="pkt-back" r="3">
+            <animateMotion dur="1.8s" begin="0.9s" repeatCount="indefinite" path="M54,9 L8,9"/>
+          </circle>
+        </svg>
+      </div>
+
+      <!-- 3. Base de données -->
+      <div class="iot-card" tabindex="0" role="button" data-step="bdd" aria-label="Base de données">
+        <span class="iot-badge" aria-hidden="true"></span>
+        <div class="iot-img-wrap">
+          <img src="images/bdd.png" alt="Base de données cloud">
+        </div>
+        <h3>Base de données</h3>
+        <p>SQL · Historique</p>
+      </div>
+
+      <!-- Flèche 3 -->
+      <div class="iot-arrow" aria-hidden="true">
+        <svg viewBox="0 0 56 18">
+          <line class="line-fwd" x1="2" y1="9" x2="48" y2="9" marker-end="url(#arr-fwd)"/>
+          <circle class="pkt-fwd" r="3.2">
+            <animateMotion dur="1.4s" begin="0.7s" repeatCount="indefinite" path="M2,9 L48,9"/>
+          </circle>
+        </svg>
+        <svg viewBox="0 0 56 18">
+          <line class="line-back" x1="8" y1="9" x2="54" y2="9" marker-start="url(#arr-back)"/>
+          <circle class="pkt-back" r="3">
+            <animateMotion dur="1.8s" begin="1.3s" repeatCount="indefinite" path="M54,9 L8,9"/>
+          </circle>
+        </svg>
+      </div>
+
+      <!-- 4. Application -->
+      <div class="iot-card" tabindex="0" role="button" data-step="application" aria-label="Application">
+        <span class="iot-badge" aria-hidden="true"></span>
+        <div class="iot-img-wrap">
+          <img src="images/app.png" alt="Application mobile IoT">
+        </div>
+        <h3>Application</h3>
+        <p>Alertes en direct</p>
+      </div>
+    </div>
+
+    <p class="sig-caption" id="sig-caption" aria-live="polite">
+      Survolez ou cliquez sur une étape du schéma pour voir son rôle dans la chaîne IoT.
+    </p>
   </div>
-  </div>
-  <img class="avatar" src="photo.jpg" alt="Photo de Wendpanga Kizito Bagré">
-  </div>
-  <svg class="signal" viewBox="0 0 760 240" role="img" aria-labelledby="sig-title">
-    <title id="sig-title">Chaîne IoT : un capteur envoie ses mesures à une passerelle, qui les transmet à une application ; les commandes remontent en sens inverse</title>
-    <defs>
-      <radialGradient id="halo" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#E07A5F" stop-opacity=".22"/><stop offset="1" stop-color="#E07A5F" stop-opacity="0"/></radialGradient>
-    </defs>
 
-    <!-- Étape 1 : capteur -->
-    <g class="node" tabindex="0" role="button" data-step="capteur" aria-label="Capteur">
-      <rect class="card-node" x="40" y="30" width="180" height="170" rx="20"><animateTransform attributeName="transform" type="translate" values="0 0;0 -4;0 0" dur="5.2s" repeatCount="indefinite"/></rect>
-      <circle cx="130" cy="82" r="46" fill="url(#halo)"/>
-      <path class="wave" d="M166 62 Q176 82 166 102" opacity="1"><animate attributeName="opacity" values="0;1;0" dur="2s" repeatCount="indefinite"/></path>
-      <path class="wave" d="M174 54 Q190 82 174 110" opacity="1"><animate attributeName="opacity" values="0;1;0" dur="2s" begin="0.4s" repeatCount="indefinite"/></path>
-      <g class="icon" transform="translate(5,5)">
-        <rect x="110" y="64" width="30" height="26" rx="5"/>
-        <path d="M116 56 V64 M122 56 V64 M128 56 V64 M116 90 V98 M122 90 V98 M128 90 V98"/>
-      </g>
-      <text class="lbl" x="130" y="152">Capteur</text>
-      <text class="sub" x="130" y="172">Mesures</text>
-    </g>
-
-    <!-- Étape 2 : passerelle -->
-    <g class="node" tabindex="0" role="button" data-step="passerelle" aria-label="Passerelle">
-      <rect class="card-node" x="290" y="30" width="180" height="170" rx="20"><animateTransform attributeName="transform" type="translate" values="0 0;0 -4;0 0" dur="5.2s" begin="-1.7s" repeatCount="indefinite"/></rect>
-      <g class="icon" transform="translate(20,8)">
-        <rect x="340" y="62" width="40" height="26" rx="6"/>
-        <path d="M347 62 L341 44 M373 62 L379 44"/>
-      </g>
-      <circle class="led" cx="369" cy="75" r="2.6"><animate attributeName="opacity" values="1;.2;1" dur="1.4s" repeatCount="indefinite"/></circle>
-      <circle class="led" cx="380" cy="75" r="2.6"><animate attributeName="opacity" values=".2;1;.2" dur="1.4s" repeatCount="indefinite"/></circle>
-      <circle class="led" cx="391" cy="75" r="2.6"><animate attributeName="opacity" values="1;.2;1" dur="1.4s" begin="0.35s" repeatCount="indefinite"/></circle>
-      <text class="lbl" x="380" y="152">Passerelle</text>
-      <text class="sub" x="380" y="172">MQTT · LoRaWAN</text>
-    </g>
-
-    <!-- Étape 3 : application -->
-    <g class="node" tabindex="0" role="button" data-step="application" aria-label="Application">
-      <rect class="card-node" x="540" y="30" width="180" height="170" rx="20"><animateTransform attributeName="transform" type="translate" values="0 0;0 -4;0 0" dur="5.2s" begin="-3.4s" repeatCount="indefinite"/></rect>
-      <g class="icon" transform="translate(35,7)">
-        <rect x="580" y="48" width="30" height="50" rx="7"/>
-        <path d="M586 64 H604 M586 74 H604 M586 84 H597"/>
-      </g>
-      <g class="notif"><animateTransform attributeName="transform" type="translate" values="0 10;0 0;0 0;0 10" keyTimes="0;.15;.85;1" dur="4s" repeatCount="indefinite"/>
-        <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.15;.85;1" dur="4s" repeatCount="indefinite"/>
-        <circle class="led" cx="641" cy="52" r="4"><animate attributeName="r" values="3;5;3" dur="1.8s" repeatCount="indefinite"/></circle>
-      </g>
-      <text class="lbl" x="630" y="152">Application</text>
-      <text class="sub" x="630" y="172">Alertes en direct</text>
-    </g>
-
-    <!-- Rails en pointillés animés -->
-    <path class="track" d="M222 110 H288"/>
-    <path class="track" d="M472 110 H538"/>
-    <path class="track-back" d="M222 140 H288"/>
-    <path class="track-back" d="M472 140 H538"/>
-
-    <!-- Données (aller) et commandes (retour) -->
-    <g class="pk pk-fwd" opacity="0">
-      <circle class="glow-fwd" r="8"/><circle class="core-fwd" r="3.6"/>
-      <animateMotion dur="2.6s" begin="0s" repeatCount="indefinite" path="M222 110 H288"/>
-      <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.12;.88;1" dur="2.6s" begin="0s" repeatCount="indefinite"/>
-    </g>
-    <g class="pk pk-fwd" opacity="0">
-      <circle class="glow-fwd" r="8"/><circle class="core-fwd" r="3.6"/>
-      <animateMotion dur="2.6s" begin="0.9s" repeatCount="indefinite" path="M222 110 H288"/>
-      <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.12;.88;1" dur="2.6s" begin="0.9s" repeatCount="indefinite"/>
-    </g>
-    <g class="pk pk-fwd" opacity="0">
-      <circle class="glow-fwd" r="8"/><circle class="core-fwd" r="3.6"/>
-      <animateMotion dur="2.6s" begin="1.8s" repeatCount="indefinite" path="M222 110 H288"/>
-      <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.12;.88;1" dur="2.6s" begin="1.8s" repeatCount="indefinite"/>
-    </g>
-    <g class="pk pk-fwd" opacity="0">
-      <circle class="glow-fwd" r="8"/><circle class="core-fwd" r="3.6"/>
-      <animateMotion dur="2.6s" begin="0.45s" repeatCount="indefinite" path="M472 110 H538"/>
-      <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.12;.88;1" dur="2.6s" begin="0.45s" repeatCount="indefinite"/>
-    </g>
-    <g class="pk pk-fwd" opacity="0">
-      <circle class="glow-fwd" r="8"/><circle class="core-fwd" r="3.6"/>
-      <animateMotion dur="2.6s" begin="1.35s" repeatCount="indefinite" path="M472 110 H538"/>
-      <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.12;.88;1" dur="2.6s" begin="1.35s" repeatCount="indefinite"/>
-    </g>
-    <g class="pk pk-fwd" opacity="0">
-      <circle class="glow-fwd" r="8"/><circle class="core-fwd" r="3.6"/>
-      <animateMotion dur="2.6s" begin="2.25s" repeatCount="indefinite" path="M472 110 H538"/>
-      <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.12;.88;1" dur="2.6s" begin="2.25s" repeatCount="indefinite"/>
-    </g>
-    <g class="pk pk-back" opacity="0">
-      <circle class="glow-back" r="8"/><circle class="core-back" r="3.6"/>
-      <animateMotion dur="2.6s" begin="0.7s" repeatCount="indefinite" path="M538 140 H472"/>
-      <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.12;.88;1" dur="2.6s" begin="0.7s" repeatCount="indefinite"/>
-    </g>
-    <g class="pk pk-back" opacity="0">
-      <circle class="glow-back" r="8"/><circle class="core-back" r="3.6"/>
-      <animateMotion dur="2.6s" begin="1.9s" repeatCount="indefinite" path="M538 140 H472"/>
-      <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.12;.88;1" dur="2.6s" begin="1.9s" repeatCount="indefinite"/>
-    </g>
-    <g class="pk pk-back" opacity="0">
-      <circle class="glow-back" r="8"/><circle class="core-back" r="3.6"/>
-      <animateMotion dur="2.6s" begin="1.2s" repeatCount="indefinite" path="M288 140 H222"/>
-      <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.12;.88;1" dur="2.6s" begin="1.2s" repeatCount="indefinite"/>
-    </g>
-    <g class="pk pk-back" opacity="0">
-      <circle class="glow-back" r="8"/><circle class="core-back" r="3.6"/>
-      <animateMotion dur="2.6s" begin="2.5s" repeatCount="indefinite" path="M288 140 H222"/>
-      <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.12;.88;1" dur="2.6s" begin="2.5s" repeatCount="indefinite"/>
-    </g>
-  </svg>
-  <p class="sig-caption" id="sig-caption" aria-live="polite">Survolez une étape du schéma pour en savoir plus.</p>
   <div class="stats">
     <div class="stat"><b>2022</b><span>Mentor FabLab à l'ODC, toujours en poste</span></div>
     <div class="stat"><b>M2</b><span>Master en réseaux et multimédia, 18/20</span></div>
@@ -717,22 +867,23 @@ footer { color: var(--muted); font-size: .9rem; padding: 2rem 0 0; border-top: 1
 <script>
 (function () {
   var caption = document.getElementById('sig-caption');
+  var cards = document.querySelectorAll('.iot-card');
   var texts = {
-    capteur: '<strong>Capteur.</strong> Il relève les mesures sur le terrain et les envoie en continu.',
-    passerelle: '<strong>Passerelle.</strong> Elle regroupe les données et les transmet par MQTT ou LoRaWAN. Les commandes repassent par elle.',
-    application: '<strong>Application.</strong> Elle affiche les mesures, déclenche les alertes et renvoie les commandes.'
+    capteur: '<strong>Capteur (ESP32 / Arduino).</strong> Il collecte les mesures physiques sur le terrain (température, vibrations, énergie, etc.) et les émet en continu.',
+    passerelle: '<strong>Passerelle réseau.</strong> Elle agrège les signaux locaux, sécurise la transmission via MQTT, LoRaWAN ou HTTPS et relaie les commandes vers le terrain.',
+    bdd: '<strong>Base de données (SQL / Cloud).</strong> Elle stocke, structure et historise les données reçues pour permettre le suivi, l’analyse et la maintenance prédictive.',
+    application: '<strong>Application (Web / Mobile).</strong> Elle affiche les tableaux de bord en temps réel, déclenche les alertes en cas d’anomalie et permet de piloter les équipements à distance.'
   };
-  document.querySelectorAll('.signal .node').forEach(function (n) {
+
+  cards.forEach(function (card) {
     function show() {
-      document.querySelectorAll('.signal .node').forEach(function (o) { o.classList.remove('active'); });
-      n.classList.add('active');
-      caption.innerHTML = texts[n.getAttribute('data-step')];
+      cards.forEach(function (o) { o.classList.remove('active'); });
+      card.classList.add('active');
+      caption.innerHTML = texts[card.getAttribute('data-step')];
     }
-    function hide() { n.classList.remove('active'); }
-    n.addEventListener('mouseenter', show);
-    n.addEventListener('focus', show);
-    n.addEventListener('mouseleave', hide);
-    n.addEventListener('blur', hide);
+    card.addEventListener('mouseenter', show);
+    card.addEventListener('focus', show);
+    card.addEventListener('click', show);
   });
 })();
 </script>

@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Wendpanga Kizito Bagré — Portfolio</title>
+<meta name="claude:search" content="Portfolio de Wendpanga Kizito Bagré, ingénieur de Ouagadougou en réseaux informatiques et multimédia, systèmes embarqués, IoT et fabrication numérique. Expérience FabLab ODC, projets ESP32 et IA embarquée, formation, certifications Coursera et compétences en support IT.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  color-scheme: light;
+  --side: #0B3C42;
+  --side-ink: #E6F2F2;
+  --side-muted: #8FB7B9;
+  --paper: #F4F8F8;
+  --card: #FFFFFF;
+  --ink: #0B3C42;
+  --teal: #14676E;
+  --accent: #D9662A;
+  --muted: #4A6366;
+  --line: #D5E3E4;
+  --serif: 'Fraunces', Georgia, 'Times New Roman', serif;
+  --sans: 'Source Sans 3', 'Segoe UI', system-ui, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --side: #061F22;
+    --side-ink: #E6F2F2;
+    --side-muted: #7FA9AB;
+    --paper: #0C2A2E;
+    --card: #113238;
+    --ink: #E6F2F2;
+    --teal: #7CC7CB;
+    --accent: #F0A06B;
+    --muted: #A9C4C5;
+    --line: #22494D;
+  }
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 24px; }
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 1.0625rem;
+  line-height: 1.62;
+  display: grid;
+  grid-template-columns: 270px 1fr;
+  min-height: 100vh;
+}
+a { color: var(--teal); text-underline-offset: 0.2em; }
+a:focus-visible, .nav a:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 3px; }
+
+/* Sidebar */
+.side {
+  position: sticky; top: 0; height: 100vh; overflow-y: auto;
+  background: var(--side); color: var(--side-ink);
+  padding: 2.25rem 1.5rem 1.5rem;
+  display: flex; flex-direction: column; gap: 2rem;
+}
+.side .brand { font-family: var(--serif); font-size: 1.35rem; font-weight: 700; line-height: 1.15; margin: 0; }
+.side .role { color: var(--side-muted); font-size: 0.92rem; margin-top: 0.35rem; }
+.nav { display: flex; flex-direction: column; gap: 2px; }
+.nav a {
+  color: var(--side-muted); text-decoration: none;
+  padding: 0.5rem 0.75rem; border-radius: 8px; font-size: 0.98rem;
+  transition: background-color .2s, color .2s;
+}
+.nav a:hover { color: var(--side-ink); background: rgba(255,255,255,.06); }
+.nav a[aria-current="true"] { color: var(--side-ink); background: rgba(217,102,42,.18); box-shadow: inset 3px 0 0 var(--accent); }
+.side .foot { margin-top: auto; font-size: 0.85rem; color: var(--side-muted); }
+.side .foot a { color: var(--side-ink); }
+
+/* Main */
+main { padding: 0 clamp(1.5rem, 4vw, 3.5rem) 4rem; max-width: 980px; }
+section { padding: 4rem 0 1rem; scroll-margin-top: 16px; }
+h2 {
+  font-family: var(--serif); font-weight: 600; font-variation-settings: "opsz" 72;
+  font-size: 2rem; letter-spacing: -0.01em; margin: 0 0 1.5rem;
+}
+h3 { font-size: 1.12rem; margin: 0 0 0.25rem; font-weight: 700; }
+p { margin: 0 0 1rem; max-width: 46em; }
+.muted { color: var(--muted); }
+
+/* Hero */
+.hero { padding: 3.5rem 0 1rem; }
+.hero h1 {
+  font-family: var(--serif); font-weight: 700; font-variation-settings: "opsz" 144;
+  font-size: clamp(2.6rem, 6vw, 4.2rem); line-height: 1.02; letter-spacing: -0.02em; margin: 0 0 1rem;
+}
+.hero .title { font-size: 1.3rem; color: var(--teal); font-weight: 600; margin: 0 0 1.25rem; }
+.hero .lead { font-size: 1.15rem; color: var(--muted); max-width: 40em; }
+.cta { display: flex; flex-wrap: wrap; gap: .75rem; margin: 1.75rem 0 0; }
+.btn {
+  display: inline-block; padding: .7rem 1.25rem; border-radius: 999px;
+  text-decoration: none; font-weight: 600; border: 2px solid var(--teal); color: var(--teal);
+}
+.btn.solid { background: var(--teal); color: #fff; }
+.btn:hover { background: var(--teal); color: #fff; }
+.signal { width: 100%; max-width: 720px; height: auto; display: block; margin-top: 2.5rem; color: var(--ink); }
+.signal text { font-family: var(--sans); font-size: 15px; fill: var(--ink); }
+.signal .node { fill: var(--card); stroke: var(--teal); stroke-width: 2; }
+.signal .wire { stroke: var(--teal); stroke-width: 2; fill: none; stroke-dasharray: 6 8; animation: flow 1.2s linear infinite; }
+@keyframes flow { to { stroke-dashoffset: -14; } }
+.signal .pulse { fill: var(--accent); }
+
+/* Stats */
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 1rem; margin-top: 2.5rem; }
+.stat { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 1.1rem 1.2rem; }
+.stat b { display: block; font-family: var(--serif); font-size: 2rem; color: var(--teal); line-height: 1.1; }
+.stat span { font-size: .92rem; color: var(--muted); }
+
+/* Cards */
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 1.5rem; }
+.grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.25rem; }
+
+/* Timeline (sequence in time) */
+.timeline { position: relative; margin: 0; padding: 0 0 0 1.75rem; list-style: none; border-left: 2px solid var(--line); }
+.timeline li { position: relative; padding-bottom: 2.25rem; }
+.timeline li:last-child { padding-bottom: 0; }
+.timeline li::before {
+  content: ""; position: absolute; left: calc(-1.75rem - 7px); top: .45rem;
+  width: 12px; height: 12px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 4px var(--paper);
+}
+.when { color: var(--accent); font-weight: 700; font-size: .95rem; }
+.org { color: var(--teal); font-weight: 600; }
+.timeline ul { margin: .6rem 0 0; padding-left: 1.1rem; color: var(--muted); }
+.timeline li ul li { padding: 0; margin: 0 0 .3rem; }
+.timeline li ul li::before { content: none; }
+
+/* Projects */
+.edition { margin: 2.25rem 0 .9rem; font-family: var(--serif); font-size: 1.35rem; color: var(--teal); }
+.edition:first-of-type { margin-top: 0; }
+.projects { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1rem; }
+.project { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 1.2rem 1.3rem; display: flex; flex-direction: column; }
+.project .tag { font-size: .82rem; color: var(--accent); font-weight: 700; margin-bottom: .35rem; }
+.project h3 { font-size: 1.05rem; }
+.project p { color: var(--muted); margin: 0; font-size: .97rem; }
+.project.feature { border-color: var(--accent); }
+
+/* Skills */
+.skills { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1.25rem; }
+.chips { display: flex; flex-wrap: wrap; gap: .45rem; margin: .5rem 0 0; padding: 0; list-style: none; }
+.chips li { background: var(--paper); border: 1px solid var(--line); border-radius: 999px; padding: .2rem .7rem; font-size: .92rem; }
+
+/* Lists */
+.certs { list-style: none; padding: 0; margin: 0; display: grid; gap: .75rem; }
+.certs li { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 1rem 1.2rem; }
+.certs .when { display: block; font-size: .88rem; color: var(--muted); font-weight: 400; }
+.certs a { font-size: .9rem; word-break: break-all; }
+.langs { display: flex; flex-wrap: wrap; gap: 1rem; }
+.langs div { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: .9rem 1.2rem; min-width: 170px; }
+.langs b { display: block; }
+.langs span { color: var(--muted); font-size: .92rem; }
+
+.contact-card { background: var(--side); color: var(--side-ink); border-radius: 18px; padding: 2rem; }
+.contact-card a { color: var(--side-ink); font-weight: 600; }
+.contact-card p { color: var(--side-ink); }
+
+footer { color: var(--muted); font-size: .9rem; padding: 2rem 0 0; border-top: 1px solid var(--line); margin-top: 3rem; }
+
+/* Small screens: sidebar becomes a top bar */
+@media (max-width: 860px) {
+  body { grid-template-columns: 1fr; }
+  .side { position: sticky; height: auto; flex-direction: row; flex-wrap: wrap; align-items: center; padding: .8rem 1rem; gap: .6rem; z-index: 5; }
+  .side .brand { font-size: 1.05rem; flex: 1 0 100%; }
+  .side .role { display: none; }
+  .nav { flex-direction: row; flex-wrap: wrap; gap: 4px; }
+  .nav a { padding: .35rem .6rem; font-size: .88rem; }
+  .side .foot { display: none; }
+  main { padding: 0 1.25rem 3rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .signal .pulse, .signal .wire { animation: none; }
+  .signal .pulse { display: none; }
+  .nav a { transition: none; }
+}
+</style>
+</head>
+<body>
+
+<aside class="side" aria-label="Navigation du portfolio">
+  <div>
+    <p class="brand">Wendpanga<br>Kizito Bagré</p>
+    <p class="role">Ingénieur réseaux, systèmes embarqués & IoT</p>
+  </div>
+  <nav class="nav" aria-label="Sections">
+    <a href="#accueil">Accueil</a>
+    <a href="#profil">Profil</a>
+    <a href="#experience">Expérience</a>
+    <a href="#projets">Projets</a>
+    <a href="#accompagnements">Projets accompagnés</a>
+    <a href="#competences">Compétences</a>
+    <a href="#formation">Formation</a>
+    <a href="#enseignement">Enseignement</a>
+    <a href="#certifications">Certifications</a>
+    <a href="#distinctions">Distinctions</a>
+    <a href="#langues">Langues</a>
+    <a href="#contact">Contact</a>
+  </nav>
+  <div class="foot">Ouagadougou, Burkina Faso<br><a href="mailto:kizitobagre54@gmail.com">kizitobagre54@gmail.com</a></div>
+</aside>
+
+<main>
+
+<section id="accueil" class="hero">
+  <h1>Wendpanga Kizito Bagré</h1>
+  <p class="title">Ingénieur réseaux informatiques, systèmes embarqués et IoT</p>
+  <p class="lead">Je relie capteurs, réseaux et utilisateurs. Depuis 2018, je fais fonctionner des systèmes au quotidien : support technique, maintenance, prototypage IoT et fabrication numérique, auprès d'entreprises, d'étudiants et de porteurs de projets.</p>
+  <div class="cta">
+    <a class="btn solid" href="mailto:kizitobagre54@gmail.com">Me contacter</a>
+    <a class="btn" href="https://wa.me/22660196163" target="_blank" rel="noopener">WhatsApp : +226 60 19 61 63</a>
+  </div>
+  <svg class="signal" viewBox="0 0 640 170" role="img" aria-labelledby="sig-title">
+    <title id="sig-title">Chaîne IoT : un capteur envoie ses mesures via une passerelle vers une application</title>
+    <path class="wire" d="M120 85 H260 M380 85 H520"/>
+    <rect class="node" x="40" y="55" width="80" height="60" rx="8"/>
+    <rect class="node" x="260" y="55" width="120" height="60" rx="8"/>
+    <rect class="node" x="520" y="55" width="80" height="60" rx="8"/>
+    <text x="80" y="91" text-anchor="middle">Capteur</text>
+    <text x="320" y="91" text-anchor="middle">Passerelle</text>
+    <text x="560" y="91" text-anchor="middle">Application</text>
+    <circle class="pulse" r="6" cx="0" cy="85"><animate attributeName="cx" values="120;260;260;380;520" dur="4s" repeatCount="indefinite"/></circle>
+    <text x="320" y="150" text-anchor="middle" font-size="13">MQTT, HTTPS, LoRaWAN</text>
+  </svg>
+  <div class="stats">
+    <div class="stat"><b>2022</b><span>Mentor FabLab à l'ODC, toujours en poste</span></div>
+    <div class="stat"><b>M2</b><span>Master en réseaux et multimédia, 18/20</span></div>
+    <div class="stat"><b>25</b><span>Projets accompagnés en concours et formations</span></div>
+    <div class="stat"><b>5</b><span>Certifications en support, IA et IoT</span></div>
+  </div>
+</section>
+
+<section id="profil">
+  <h2>Profil</h2>
+  <div class="card">
+    <p>Ingénieur de conception (Bac+5) en réseaux informatiques et multimédia, et ingénieur de travaux (Bac+3) en informatique industrielle et maintenance. Je cumule trois domaines qui se complètent : le support et l'administration des systèmes, les réseaux et télécoms, et l'électronique embarquée avec la fabrication numérique.</p>
+    <p class="muted">Excellent relationnel, grande autonomie, et un goût marqué pour transmettre : j'ai formé des jeunes de 8 à 18 ans, des étudiants et des entrepreneurs.</p>
+  </div>
+</section>
+
+<section id="experience">
+  <h2>Expérience</h2>
+  <ol class="timeline">
+    <li>
+      <span class="when">2022 à ce jour</span><br>
+      <span class="org">Expert formateur et mentor, FabLab, Orange Digital Center (ODC) Burkina Faso</span>
+      <ul>
+        <li>Conseil et support technique quotidiens aux porteurs de projets, de l'idée au prototype.</li>
+        <li>Supervision des impressions 3D (FDM et résine), de la découpe laser, de la fraiseuse CNC, de la brodeuse numérique et de la découpe vinyle.</li>
+        <li>Maintenance préventive, réparation de premier niveau et application des protocoles de sécurité du laboratoire.</li>
+        <li>Création et déploiement de solutions électroniques embarquées pour des prototypes IoT.</li>
+        <li>Animation de la communauté : ateliers de l'initiation au niveau avancé pour élèves, étudiants et entrepreneurs.</li>
+      </ul>
+    </li>
+    <li>
+      <span class="when">2021</span><br>
+      <span class="org">Consultant en génie informatique, BIMADES Consulting</span>
+      <ul>
+        <li>Animation technique dans un FabLab à forte mission sociale (Réseau Lab Mogtédo), pour initier les jeunes au numérique.</li>
+        <li>Accompagnement de la jeunesse dans le projet PassPanga ENABEL (Tenkodogo et Koupéla) pour réduire la fracture numérique.</li>
+        <li>Formation pratique à l'entrepreneuriat numérique.</li>
+      </ul>
+    </li>
+    <li>
+      <span class="when">2020</span><br>
+      <span class="org">Consultant, INTRAPOL Game Center</span>
+      <ul>
+        <li>Encadrement et formation de jeunes de 8 à 18 ans à la conception de projets technologiques : programmation, outils numériques, Arduino, Scratch et robotique, au Prytanée militaire du Kadiogo et au Lycée La Source.</li>
+      </ul>
+    </li>
+    <li>
+      <span class="when">2020</span><br>
+      <span class="org">Stagiaire, Projet Femmes-Jeunes Entreprenants et Citoyenneté (PNUD)</span>
+      <ul>
+        <li>Projet soutenu par le PNUD au Burkina Faso pour renforcer l'entrepreneuriat et l'employabilité des jeunes.</li>
+      </ul>
+    </li>
+    <li>
+      <span class="when">2019 – 2020</span><br>
+      <span class="org">Formateur, WAKATLAB</span>
+      <ul>
+        <li>Formation d'enfants du primaire au montage d'ordinateurs à partir de matériel recyclable (JERRY SCHOOL).</li>
+      </ul>
+    </li>
+    <li>
+      <span class="when">2018</span><br>
+      <span class="org">Incubation et stage, WAKATLAB (ex-Ouagalab)</span>
+      <ul>
+        <li>Membre de la startup INNOVATECH : projets Smart Parking et Agri-alerte, stage pratique en informatique, électronique et systèmes embarqués.</li>
+      </ul>
+    </li>
+  </ol>
+</section>
+
+<section id="projets">
+  <h2>Projets</h2>
+  <div class="projects">
+    <article class="project feature">
+      <span class="tag">Systèmes embarqués · Arduino, ESP32</span>
+      <h3>Eco-Grid Koudougou</h3>
+      <p>Système intelligent de délestage électrique (load shedding) piloté par microcontrôleur.</p>
+    </article>
+    <article class="project feature">
+      <span class="tag">IA embarquée · TinyML · ESP32-CAM</span>
+      <h3>Détection de maladies des plantes</h3>
+      <p>Détection de maladies des plantes par IA embarquée sur ESP32-CAM.</p>
+    </article>
+    <article class="project feature">
+      <span class="tag">Mémoire de Master 2 · Dispositif médical connecté</span>
+      <h3>LaafiaScope</h3>
+      <p>Dispositif d'auscultation intelligent et connecté pour aider au diagnostic pulmonaire. Soutenu avec félicitations du jury.</p>
+    </article>
+    <article class="project feature">
+      <span class="tag">Application web · ODC</span>
+      <h3>Gestion des cartes carburant</h3>
+      <p>Plateforme web pour numériser la gestion des cartes carburant de l'Orange Digital Center.</p>
+    </article>
+    <article class="project feature">
+      <span class="tag">Plateforme web · Communauté</span>
+      <h3>Maker Burkina Community</h3>
+      <p>Plateforme web pour réunir les makers du Burkina Faso.</p>
+    </article>
+  </div>
+</section>
+
+<section id="accompagnements">
+  <h2>Projets accompagnés</h2>
+  <p class="muted">Projets portés par d'autres équipes, que j'ai accompagnés en tant que mentor, coach, formateur ou guide. Classement tel qu'annoncé par l'Orange Digital Center.</p>
+
+  <h3 class="edition">Orange Summer Challenge 2022</h3>
+  <div class="projects">
+    <article class="project"><span class="tag">1er prix · Meilleur projet digital</span><h3>Kobermy</h3><p>Solution technologique pour les sols au Burkina Faso.</p></article>
+    <article class="project"><span class="tag">2e prix</span><h3>PhytoLaafi</h3><p>Solution numérique, deuxième place de l'édition.</p></article>
+    <article class="project"><span class="tag">3e prix · Prix EY</span><h3>Klavux</h3><p>Appareil connecté, lauréat du prix EY (1 000 USD).</p></article>
+    <article class="project"><span class="tag">4e prix</span><h3>Ploof</h3><p>Dispositif connecté relié à une application mobile.</p></article>
+  </div>
+
+  <h3 class="edition">Orange Summer Challenge 2023</h3>
+  <div class="projects">
+    <article class="project"><span class="tag">1er prix · Finale internationale</span><h3>Carythma</h3><p>Suivi et prédiction en temps réel des complications cardiaques liées à l'arythmie, avec application mobile et dispositif portatif.</p></article>
+    <article class="project"><span class="tag">2e prix</span><h3>NHOX</h3><p>Dispositif portatif, application mobile et masque de protection.</p></article>
+    <article class="project"><span class="tag">3e prix</span><h3>Ges'eau</h3><p>Dispositif installé sur les conduites d'eau, qui collecte en temps réel les données de consommation.</p></article>
+    <article class="project"><span class="tag">4e prix</span><h3>Eco Wiz</h3><p>Solution qui vise à réduire la consommation électrique des appareils.</p></article>
+  </div>
+
+  <h3 class="edition">Orange Summer Challenge 2024</h3>
+  <div class="projects">
+    <article class="project"><span class="tag">1er prix</span><h3>Smart-Apic</h3><p>Solution contre le varroa pour le développement de l'apiculture.</p></article>
+    <article class="project"><span class="tag">2e prix</span><h3>Agrivisor</h3><p>Projet lauréat, deuxième place de l'édition 2024.</p></article>
+    <article class="project"><span class="tag">3e prix</span><h3>Solarhat</h3><p>Casquette intelligente équipée de cellules solaires pour recharger les appareils mobiles.</p></article>
+  </div>
+
+  <h3 class="edition">Orange Summer Challenge 2025</h3>
+  <div class="projects">
+    <article class="project"><span class="tag">1er prix · Finale internationale</span><h3>B-CARE</h3><p>Collier connecté pour le suivi du bétail : fréquence cardiaque, température, géolocalisation et alertes en cas d'anomalie.</p></article>
+    <article class="project"><span class="tag">2e prix</span><h3>SmartAgriChange</h3><p>Analyse des sols par capteurs, détection des anomalies des plantes par photo et recommandations de culture aux agriculteurs.</p></article>
+    <article class="project"><span class="tag">3e prix</span><h3>Agrioth</h3><p>Application d'irrigation intelligente des champs.</p></article>
+    <article class="project"><span class="tag">4e prix</span><h3>IV-Safe</h3><p>Brassard connecté et boîtier de contrôle des perfusions, pour que le personnel soignant surveille plusieurs patients à la fois.</p></article>
+  </div>
+
+  <h3 class="edition">Orange Summer Challenge 2026</h3>
+  <div class="projects">
+    <article class="project"><span class="tag">1er prix · Finale internationale</span><h3>VexDrone</h3><p>Drone avec caméra embarquée qui analyse les infrastructures critiques et détecte les anomalies structurelles.</p></article>
+    <article class="project"><span class="tag">2e prix</span><h3>Shango</h3><p>Système intelligent qui localise les équipements, alerte en cas d'anomalie et permet la maintenance prédictive.</p></article>
+    <article class="project"><span class="tag">3e prix</span><h3>Ikan AI</h3><p>Solution qui aide les entreprises à collecter, analyser et répondre aux avis clients.</p></article>
+    <article class="project"><span class="tag">4e prix</span><h3>Prévia</h3><p>Système de prévention d'intrusion basé sur l'intelligence artificielle et l'analyse vidéo.</p></article>
+  </div>
+
+  <h3 class="edition">Makeathon 2026</h3>
+  <div class="projects">
+    <article class="project"><span class="tag">1er prix · 300 000 FCFA</span><h3>GestiLab</h3><p>Laboratoire scientifique virtuel immersif : les élèves réalisent des expériences en 3D.</p></article>
+    <article class="project"><span class="tag">2e prix · 150 000 FCFA</span><h3>GŨUDA</h3><p>Maintenance prédictive des moteurs électriques : analyse des vibrations, du courant et de la température.</p></article>
+    <article class="project"><span class="tag">3e prix</span><h3>Nexorus Tigiribox</h3><p>Box électrique intelligente pour les PME, qui analyse la consommation énergétique des machines.</p></article>
+    <article class="project"><span class="tag">4e prix</span><h3>Koravox</h3><p>Talkies-walkies intelligents et sécurisés, qui communiquent sans réseau mobile.</p></article>
+  </div>
+
+  <h3 class="edition">Autres accompagnements</h3>
+  <div class="projects">
+    <article class="project"><span class="tag">Formation · Lycéens · ODC</span><h3>Super Codeurs</h3><p>Caravane de formation pour des élèves de lycée : Scratch, électronique, systèmes embarqués et robotique. J'en étais le formateur principal, pour une première session de trente élèves.</p></article>
+    <article class="project"><span class="tag">Entreprise sociale · Eau et assainissement</span><h3>KELBONO</h3><p>Entreprise lancée en juillet 2020 dans l'eau et l'assainissement, accompagnée pour la maturation de son idée de projet.</p></article>
+  </div>
+</section>
+
+<section id="competences">
+  <h2>Compétences</h2>
+  <div class="skills">
+    <div class="card">
+      <h3>Réseaux et télécoms</h3>
+      <ul class="chips">
+        <li>LAN/WLAN</li><li>Adressage IP</li><li>Routeurs et switchs</li><li>VPN</li><li>Firewalls</li><li>Anti-intrusion</li><li>MQTT</li><li>HTTPS</li><li>LoRaWAN</li><li>Supervision</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Systèmes embarqués et IoT</h3>
+      <ul class="chips">
+        <li>Arduino</li><li>ESP32</li><li>Raspberry Pi</li><li>MicroPython</li><li>C/C++</li><li>Capteurs</li><li>Acquisition de données</li><li>Électronique</li><li>Node-RED</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Support IT et maintenance</h3>
+      <ul class="chips">
+        <li>Dépannage</li><li>Maintenance préventive</li><li>Formation des utilisateurs</li><li>Google Workspace</li><li>Microsoft Office</li><li>Infographie</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Fabrication numérique</h3>
+      <ul class="chips">
+        <li>Impression 3D</li><li>Découpe laser</li><li>CNC</li><li>SolidWorks</li><li>FreeCAD</li><li>Tinkercad</li><li>Réalité virtuelle</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Multimédia, IA et développement</h3>
+      <ul class="chips">
+        <li>IA générative</li><li>Prompt engineering</li><li>n8n</li><li>Python</li><li>Flutter (notions)</li><li>Développement web et mobile</li><li>Développement assisté par IA</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="formation">
+  <h2>Formation</h2>
+  <ol class="timeline">
+    <li>
+      <span class="when">2025</span><br>
+      <span class="org">Master 2, IST : Réseaux informatiques et multimédia</span>
+      <ul>
+        <li>Diplôme d'ingénieur de conception, moyenne 18/20, double félicitation du jury.</li>
+        <li>Mémoire : conception d'un dispositif d'auscultation intelligent et connecté (LaafiaScope).</li>
+      </ul>
+    </li>
+    <li>
+      <span class="when">2020</span><br>
+      <span class="org">Master 1, CERCO Burkina : Ingénierie des systèmes d'information et conduite de projets informatiques</span>
+    </li>
+    <li>
+      <span class="when">2019</span><br>
+      <span class="org">Licence, CERCO Burkina : Informatique industrielle et maintenance</span>
+      <ul>
+        <li>Diplôme d'ingénieur de travaux, moyenne 16/20, félicitations du jury.</li>
+        <li>Mémoire : étude et conception d'un microclimat favorable aux légumes toute l'année au Burkina Faso.</li>
+      </ul>
+    </li>
+    <li>
+      <span class="when">2015</span><br>
+      <span class="org">Baccalauréat série D, Lycée Bogodogo, Ouagadougou</span>
+    </li>
+  </ol>
+</section>
+
+<section id="enseignement">
+  <h2>Enseignement et supports de formation</h2>
+  <div class="card">
+    <p>J'ai conçu des supports de cours pour des formations techniques : informatique industrielle, automates et API, électronique de puissance, Raspberry Pi et MicroPython (ODC), protocoles IoT, et protocoles industriels Modbus, OPC et PROFIBUS.</p>
+  </div>
+</section>
+
+<section id="certifications">
+  <h2>Certifications</h2>
+  <ul class="certs">
+    <li><h3>Technical Support Fundamentals, Google</h3><span class="when">Coursera · 2026</span><a href="https://www.coursera.org/account/accomplishments/verify/61SFHPO8QIM7">Vérifier le certificat</a></li>
+    <li><h3>L'IA pour tous, DeepLearning.AI</h3><span class="when">Coursera · 2026</span><a href="https://www.coursera.org/account/accomplishments/verify/3HBVKFIWHPFW">Vérifier le certificat</a></li>
+    <li><h3>IoT Devices, University of Illinois</h3><span class="when">Coursera · 2025</span><a href="https://coursera.org/verify/HE6F512A21UH">Vérifier le certificat</a></li>
+    <li><h3>IoT and Embedded Systems, UC Irvine</h3><span class="when">Coursera · 2024</span><a href="https://www.coursera.org/account/accomplishments/verify/L42TBHJCV6RB">Vérifier le certificat</a></li>
+    <li><h3>Bridge Connect Program 7</h3><span class="when">Ubuntu Knowledge Center · 2026</span></li>
+  </ul>
+</section>
+
+<section id="distinctions">
+  <h2>Distinctions et engagement</h2>
+  <div class="grid2">
+    <div class="card"><h3>1er prix innovation</h3><p class="muted">Salon Banques et PME UEMOA, 2018</p></div>
+    <div class="card"><h3>Lauréat GENIETIC 2020</h3><p class="muted">Concours du ministère de la Transition digitale, des Postes et des Communications électroniques du Burkina Faso, pour les solutions technologiques locales.</p></div>
+    <div class="card"><h3>Comité d'organisation</h3><p class="muted">Next Einstein Forum, 2018 – 2019</p></div>
+    <div class="card"><h3>Membre de WakatLab</h3><p class="muted">Ex-Ouagalab, communauté de makers et d'innovateurs au Burkina Faso.</p></div>
+  </div>
+</section>
+
+<section id="langues">
+  <h2>Langues</h2>
+  <div class="langs">
+    <div><b>Français</b><span>Écrit et oral</span></div>
+    <div><b>Anglais</b><span>Niveau A2 – B1 (CECR)</span></div>
+    <div><b>Mooré</b><span>Écrit et oral</span></div>
+    <div><b>Kassena</b><span>Notions</span></div>
+  </div>
+</section>
+
+<section id="contact">
+  <h2>Contact</h2>
+  <div class="contact-card">
+    <p>Ouvert aux postes en support IT et maintenance, administration réseau et systèmes, systèmes embarqués et IoT, fabrication numérique, ou dans les secteurs bancaire et des télécommunications.</p>
+    <p><a href="mailto:kizitobagre54@gmail.com">kizitobagre54@gmail.com</a><br>WhatsApp : <a href="https://wa.me/22660196163" target="_blank" rel="noopener">+226 60 19 61 63</a><br>LinkedIn : Wendpanga-Kizito-Bagré</p>
+    <p>Références disponibles sur demande.</p>
+  </div>
+  <footer>Wendpanga Kizito Bagré · Ouagadougou, Burkina Faso</footer>
+</section>
+
+</main>
+
+<script>
+(function () {
+  var links = Array.prototype.slice.call(document.querySelectorAll('.nav a'));
+  var map = {};
+  links.forEach(function (a) { map[a.getAttribute('href').slice(1)] = a; });
+  if (!('IntersectionObserver' in window)) return;
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) {
+      if (e.isIntersecting && map[e.target.id]) {
+        links.forEach(function (a) { a.removeAttribute('aria-current'); });
+        map[e.target.id].setAttribute('aria-current', 'true');
+      }
+    });
+  }, { rootMargin: '-35% 0px -55% 0px' });
+  document.querySelectorAll('main section[id]').forEach(function (s) { io.observe(s); });
+})();
+</script>
+</body>
+</html>

@@ -11,34 +11,34 @@
 <style>
 :root {
   color-scheme: light;
-  --side: linear-gradient(165deg, #1E1B4B 0%, #0E5C6E 100%);
-  --side-ink: #F4F7FF;
-  --side-muted: #B3BEE6;
-  --paper: #F6F7FD;
+  --side: #14213D;
+  --side-ink: #F5F7FA;
+  --side-muted: #A9B4C7;
+  --paper: #F7F8FA;
   --card: #FFFFFF;
-  --ink: #1C2140;
-  --teal: #0E7C86;
-  --accent: #FF6B4A;
-  --accent2: #FFB547;
-  --muted: #5A6283;
-  --line: #E3E6F3;
+  --ink: #14213D;
+  --primary: #1F5F6B;
+  --teal: #1F5F6B;
+  --accent: #E07A5F;
+  --muted: #5B6577;
+  --line: #E2E6EC;
   --serif: 'Fraunces', Georgia, 'Times New Roman', serif;
   --sans: 'Source Sans 3', 'Segoe UI', system-ui, sans-serif;
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
     color-scheme: dark;
-    --side: linear-gradient(165deg, #0A0B22 0%, #06303A 100%);
-    --side-ink: #F4F7FF;
-    --side-muted: #9AA6D6;
-    --paper: #0E1028;
-    --card: #171B3A;
-    --ink: #EEF1FF;
-    --teal: #5EE1E6;
-    --accent: #FF8A6B;
-    --accent2: #FFC46B;
-    --muted: #A9B1D6;
-    --line: #262B52;
+    --side: #0A1220;
+    --side-ink: #F5F7FA;
+    --side-muted: #94A0B8;
+    --paper: #0F1624;
+    --card: #172133;
+    --ink: #E8EDF5;
+    --primary: #7FC4CE;
+    --teal: #7FC4CE;
+    --accent: #EE9A82;
+    --muted: #A3AEC2;
+    --line: #26324A;
   }
 }
 * { box-sizing: border-box; }
@@ -73,7 +73,7 @@ a:focus-visible, .nav a:focus-visible { outline: 3px solid var(--accent); outlin
   transition: background-color .2s, color .2s;
 }
 .nav a:hover { color: var(--side-ink); background: rgba(255,255,255,.06); }
-.nav a[aria-current="true"] { color: var(--side-ink); background: rgba(255,107,74,.2); box-shadow: inset 3px 0 0 var(--accent); }
+.nav a[aria-current="true"] { color: var(--side-ink); background: rgba(224,122,95,.16); box-shadow: inset 3px 0 0 var(--accent); }
 .side .foot { margin-top: auto; font-size: 0.85rem; color: var(--side-muted); }
 .side .foot a { color: var(--side-ink); }
 
@@ -209,15 +209,52 @@ footer { color: var(--muted); font-size: .9rem; padding: 2rem 0 0; border-top: 1
 .degrees { margin: 0 0 .5rem; }
 .degrees p { margin: .3rem 0; font-size: 1.08rem; color: var(--ink); max-width: none; }
 .degrees span { font-weight: 700; color: var(--teal); }
-.degrees em { font-style: normal; font-size: .8rem; font-weight: 700; color: #fff; background: linear-gradient(90deg, var(--accent), var(--accent2)); border-radius: 999px; padding: .1rem .55rem; margin-left: .35rem; vertical-align: 1px; }
+.degrees em { font-style: normal; font-size: .8rem; font-weight: 700; color: #fff; background: var(--accent); border-radius: 999px; padding: .1rem .55rem; margin-left: .35rem; vertical-align: 1px; }
 .domains { list-style: none; padding: 0; margin: 1.3rem 0 0; display: flex; flex-wrap: wrap; gap: .6rem; }
-.domains li { color: #fff; font-weight: 700; font-size: .95rem; padding: .6rem 1.1rem; border-radius: 14px; box-shadow: 0 6px 16px rgba(28,33,64,.12); }
-.domains li:nth-child(6n+1) { background: linear-gradient(135deg, #FF6B4A, #FFB547); }
-.domains li:nth-child(6n+2) { background: linear-gradient(135deg, #0E7C86, #2EC4B6); }
-.domains li:nth-child(6n+3) { background: linear-gradient(135deg, #5B4BDB, #8E7CFF); }
-.domains li:nth-child(6n+4) { background: linear-gradient(135deg, #1E88E5, #38BDF8); }
-.domains li:nth-child(6n+5) { background: linear-gradient(135deg, #E84393, #FF7AB6); }
-.domains li:nth-child(6n+6) { background: linear-gradient(135deg, #2E9E5B, #7BD389); }
+.domains li { color: #fff; font-weight: 600; font-size: .92rem; padding: .55rem 1.05rem; border-radius: 10px; background: var(--primary); }
+
+/* Schéma IoT : style sobre */
+.signal { max-width: 760px; }
+.signal .card-node { fill: var(--card); stroke: var(--line); stroke-width: 1.2; filter: drop-shadow(0 8px 18px rgba(20,33,61,.08)); }
+.signal .icon { fill: none; stroke: var(--primary); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.signal .track { stroke: var(--line); stroke-width: 2; stroke-dasharray: 2 6; stroke-linecap: round; fill: none; }
+.signal .track-back { stroke: var(--line); stroke-width: 2; stroke-dasharray: 2 6; stroke-linecap: round; fill: none; }
+.signal .pk-fwd { fill: var(--accent); }
+.signal .pk-back { fill: var(--primary); }
+.signal .ring { fill: none; stroke: var(--accent); stroke-width: 1.4; }
+.signal .led { fill: var(--accent); }
+.signal .lbl { fill: var(--ink); font: 600 15px var(--sans); text-anchor: middle; }
+.signal .sub { fill: var(--muted); font: 12px var(--sans); text-anchor: middle; }
+@media (prefers-reduced-motion: reduce) {
+  .signal animate, .signal animateMotion, .signal animateTransform { display: none; }
+  .signal rect[class^="pk-"] { display: none; }
+}
+
+/* Schéma IoT : version enrichie */
+.signal .node { cursor: pointer; outline: none; fill: none; stroke: none; stroke-width: 0; }
+.signal .node text { stroke: none; paint-order: normal; }
+.signal .card-node { fill: var(--card); stroke: var(--line); stroke-width: 1.2; filter: drop-shadow(0 10px 22px rgba(20,33,61,.09)); transition: stroke .3s ease, stroke-width .3s ease; }
+.signal .node:hover .card-node, .signal .node:focus-visible .card-node, .signal .node.active .card-node { stroke: var(--accent); stroke-width: 2; }
+.signal .node:focus-visible .card-node { stroke-dasharray: 4 4; }
+.signal .wave { fill: none; stroke: var(--accent); stroke-width: 1.6; stroke-linecap: round; }
+.signal .track, .signal .track-back { stroke: var(--line); stroke-width: 2; stroke-linecap: round; stroke-dasharray: 6 8; fill: none; animation: sig-dash 1.2s linear infinite; }
+.signal .track-back { animation-direction: reverse; }
+@keyframes sig-dash { to { stroke-dashoffset: -14; } }
+.signal .glow-fwd { fill: var(--accent); opacity: .22; }
+.signal .core-fwd { fill: var(--accent); }
+.signal .glow-back { fill: var(--primary); opacity: .22; }
+.signal .core-back { fill: var(--primary); }
+.signal .icon { fill: none; stroke: var(--primary); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.signal .led { fill: var(--accent); }
+.signal .lbl { fill: var(--ink); font: 600 15px var(--sans); text-anchor: middle; }
+.signal .sub { fill: var(--muted); font: 12px var(--sans); text-anchor: middle; }
+.sig-caption { margin: 1.2rem 0 0; min-height: 2.8em; color: var(--muted); font-size: 1rem; max-width: 40em; }
+.sig-caption strong { color: var(--ink); font-weight: 700; }
+@media (prefers-reduced-motion: reduce) {
+  .signal animate, .signal animateMotion, .signal animateTransform, .signal .track, .signal .track-back { animation: none !important; }
+  .signal .pk { display: none; }
+  .signal .notif { display: none; }
+}
 </style>
 </head>
 <body>
@@ -255,6 +292,7 @@ footer { color: var(--muted); font-size: .9rem; padding: 2rem 0 0; border-top: 1
     <p><span>Ingénieur de travaux</span> en informatique industrielle et maintenance <em>Bac+3</em></p>
   </div>
   <ul class="domains" aria-label="Domaines d'expertise">
+    <li>Support IT</li>
     <li>Réseau informatique</li>
     <li>Systèmes embarqués</li>
     <li>IoT</li>
@@ -270,55 +308,114 @@ footer { color: var(--muted); font-size: .9rem; padding: 2rem 0 0; border-top: 1
   </div>
   <img class="avatar" src="photo.jpg" alt="Photo de Wendpanga Kizito Bagré">
   </div>
-  <svg class="signal" viewBox="0 0 720 220" role="img" aria-labelledby="sig-title">
-    <title id="sig-title">Chaîne IoT : un capteur envoie ses mesures à une passerelle, qui les transmet à une application mobile</title>
+  <svg class="signal" viewBox="0 0 760 240" role="img" aria-labelledby="sig-title">
+    <title id="sig-title">Chaîne IoT : un capteur envoie ses mesures à une passerelle, qui les transmet à une application ; les commandes remontent en sens inverse</title>
+    <defs>
+      <radialGradient id="halo" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#E07A5F" stop-opacity=".22"/><stop offset="1" stop-color="#E07A5F" stop-opacity="0"/></radialGradient>
+    </defs>
 
-    <!-- Cartes -->
-    <rect class="card-node" x="40" y="30" width="170" height="150" rx="18"/>
-    <rect class="card-node" x="275" y="30" width="170" height="150" rx="18"/>
-    <rect class="card-node" x="510" y="30" width="170" height="150" rx="18"/>
-
-    <!-- Capteur : puce + ondes + impulsion -->
-    <circle class="ring" cx="125" cy="78" r="22"><animate attributeName="r" values="22;44" dur="2.4s" repeatCount="indefinite"/><animate attributeName="opacity" values=".7;0" dur="2.4s" repeatCount="indefinite"/></circle>
-    <g class="icon">
-      <rect x="110" y="64" width="30" height="26" rx="5"/>
-      <path d="M116 56 V64 M122 56 V64 M128 56 V64 M116 90 V98 M122 90 V98 M128 90 V98"/>
-      <path d="M150 62 Q157 77 150 92"/>
-      <path d="M156 56 Q168 77 156 98"/>
+    <!-- Étape 1 : capteur -->
+    <g class="node" tabindex="0" role="button" data-step="capteur" aria-label="Capteur">
+      <rect class="card-node" x="40" y="30" width="180" height="170" rx="20"><animateTransform attributeName="transform" type="translate" values="0 0;0 -4;0 0" dur="5.2s" repeatCount="indefinite"/></rect>
+      <circle cx="130" cy="82" r="46" fill="url(#halo)"/>
+      <path class="wave" d="M166 62 Q176 82 166 102" opacity="1"><animate attributeName="opacity" values="0;1;0" dur="2s" repeatCount="indefinite"/></path>
+      <path class="wave" d="M174 54 Q190 82 174 110" opacity="1"><animate attributeName="opacity" values="0;1;0" dur="2s" begin="0.4s" repeatCount="indefinite"/></path>
+      <g class="icon" transform="translate(5,5)">
+        <rect x="110" y="64" width="30" height="26" rx="5"/>
+        <path d="M116 56 V64 M122 56 V64 M128 56 V64 M116 90 V98 M122 90 V98 M128 90 V98"/>
+      </g>
+      <text class="lbl" x="130" y="152">Capteur</text>
+      <text class="sub" x="130" y="172">Mesures</text>
     </g>
 
-    <!-- Passerelle : routeur + antennes + voyants -->
-    <g class="icon">
-      <rect x="340" y="62" width="40" height="26" rx="6"/>
-      <path d="M347 62 L341 44 M373 62 L379 44"/>
+    <!-- Étape 2 : passerelle -->
+    <g class="node" tabindex="0" role="button" data-step="passerelle" aria-label="Passerelle">
+      <rect class="card-node" x="290" y="30" width="180" height="170" rx="20"><animateTransform attributeName="transform" type="translate" values="0 0;0 -4;0 0" dur="5.2s" begin="-1.7s" repeatCount="indefinite"/></rect>
+      <g class="icon" transform="translate(20,8)">
+        <rect x="340" y="62" width="40" height="26" rx="6"/>
+        <path d="M347 62 L341 44 M373 62 L379 44"/>
+      </g>
+      <circle class="led" cx="369" cy="75" r="2.6"><animate attributeName="opacity" values="1;.2;1" dur="1.4s" repeatCount="indefinite"/></circle>
+      <circle class="led" cx="380" cy="75" r="2.6"><animate attributeName="opacity" values=".2;1;.2" dur="1.4s" repeatCount="indefinite"/></circle>
+      <circle class="led" cx="391" cy="75" r="2.6"><animate attributeName="opacity" values="1;.2;1" dur="1.4s" begin="0.35s" repeatCount="indefinite"/></circle>
+      <text class="lbl" x="380" y="152">Passerelle</text>
+      <text class="sub" x="380" y="172">MQTT · LoRaWAN</text>
     </g>
-    <circle class="led" cx="349" cy="75" r="2.5"><animate attributeName="opacity" values="1;.2;1" dur="1.6s" repeatCount="indefinite"/></circle>
-    <circle class="led" cx="360" cy="75" r="2.5"><animate attributeName="opacity" values=".2;1;.2" dur="1.6s" repeatCount="indefinite"/></circle>
-    <circle class="led" cx="371" cy="75" r="2.5"><animate attributeName="opacity" values="1;.2;1" dur="1.6s" begin="0.4s" repeatCount="indefinite"/></circle>
 
-    <!-- Application : téléphone + notification -->
-    <g class="icon">
-      <rect x="580" y="48" width="30" height="50" rx="7"/>
-      <path d="M586 64 H604 M586 74 H604 M586 84 H597"/>
+    <!-- Étape 3 : application -->
+    <g class="node" tabindex="0" role="button" data-step="application" aria-label="Application">
+      <rect class="card-node" x="540" y="30" width="180" height="170" rx="20"><animateTransform attributeName="transform" type="translate" values="0 0;0 -4;0 0" dur="5.2s" begin="-3.4s" repeatCount="indefinite"/></rect>
+      <g class="icon" transform="translate(35,7)">
+        <rect x="580" y="48" width="30" height="50" rx="7"/>
+        <path d="M586 64 H604 M586 74 H604 M586 84 H597"/>
+      </g>
+      <g class="notif"><animateTransform attributeName="transform" type="translate" values="0 10;0 0;0 0;0 10" keyTimes="0;.15;.85;1" dur="4s" repeatCount="indefinite"/>
+        <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.15;.85;1" dur="4s" repeatCount="indefinite"/>
+        <circle class="led" cx="641" cy="52" r="4"><animate attributeName="r" values="3;5;3" dur="1.8s" repeatCount="indefinite"/></circle>
+      </g>
+      <text class="lbl" x="630" y="152">Application</text>
+      <text class="sub" x="630" y="172">Alertes en direct</text>
     </g>
-    <circle class="led" cx="606" cy="50" r="4"><animate attributeName="r" values="3;5;3" dur="1.8s" repeatCount="indefinite"/></circle>
 
-    <!-- Libellés -->
-    <text class="lbl" x="125" y="140">Capteur</text>
-    <text class="sub" x="125" y="160">Mesures</text>
-    <text class="lbl" x="360" y="140">Passerelle</text>
-    <text class="sub" x="360" y="160">MQTT · LoRaWAN</text>
-    <text class="lbl" x="595" y="140">Application</text>
-    <text class="sub" x="595" y="160">Alertes en direct</text>
+    <!-- Rails en pointillés animés -->
+    <path class="track" d="M222 110 H288"/>
+    <path class="track" d="M472 110 H538"/>
+    <path class="track-back" d="M222 140 H288"/>
+    <path class="track-back" d="M472 140 H538"/>
 
-    <!-- Rails et flèches animées -->
-    <path class="track" d="M212 105 H273"/>
-    <path class="track" d="M447 105 H508"/>
-    <path class="flow" opacity="0" d="M-6 -6 L6 0 L-6 6 Z"><animateMotion dur="1.8s" repeatCount="indefinite" path="M212 105 H273"/><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.1;0.85;1" dur="1.8s" repeatCount="indefinite"/></path>
-    <path class="flow" opacity="0" d="M-6 -6 L6 0 L-6 6 Z"><animateMotion dur="1.8s" begin="0.9s" repeatCount="indefinite" path="M212 105 H273"/><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.1;0.85;1" dur="1.8s" begin="0.9s" repeatCount="indefinite"/></path>
-    <path class="flow" opacity="0" d="M-6 -6 L6 0 L-6 6 Z"><animateMotion dur="1.8s" begin="0.4s" repeatCount="indefinite" path="M447 105 H508"/><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.1;0.85;1" dur="1.8s" begin="0.4s" repeatCount="indefinite"/></path>
-    <path class="flow" opacity="0" d="M-6 -6 L6 0 L-6 6 Z"><animateMotion dur="1.8s" begin="1.3s" repeatCount="indefinite" path="M447 105 H508"/><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.1;0.85;1" dur="1.8s" begin="1.3s" repeatCount="indefinite"/></path>
+    <!-- Données (aller) et commandes (retour) -->
+    <g class="pk pk-fwd" opacity="0">
+      <circle class="glow-fwd" r="8"/><circle class="core-fwd" r="3.6"/>
+      <animateMotion dur="2.6s" begin="0s" repeatCount="indefinite" path="M222 110 H288"/>
+      <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.12;.88;1" dur="2.6s" begin="0s" repeatCount="indefinite"/>
+    </g>
+    <g class="pk pk-fwd" opacity="0">
+      <circle class="glow-fwd" r="8"/><circle class="core-fwd" r="3.6"/>
+      <animateMotion dur="2.6s" begin="0.9s" repeatCount="indefinite" path="M222 110 H288"/>
+      <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.12;.88;1" dur="2.6s" begin="0.9s" repeatCount="indefinite"/>
+    </g>
+    <g class="pk pk-fwd" opacity="0">
+      <circle class="glow-fwd" r="8"/><circle class="core-fwd" r="3.6"/>
+      <animateMotion dur="2.6s" begin="1.8s" repeatCount="indefinite" path="M222 110 H288"/>
+      <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.12;.88;1" dur="2.6s" begin="1.8s" repeatCount="indefinite"/>
+    </g>
+    <g class="pk pk-fwd" opacity="0">
+      <circle class="glow-fwd" r="8"/><circle class="core-fwd" r="3.6"/>
+      <animateMotion dur="2.6s" begin="0.45s" repeatCount="indefinite" path="M472 110 H538"/>
+      <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.12;.88;1" dur="2.6s" begin="0.45s" repeatCount="indefinite"/>
+    </g>
+    <g class="pk pk-fwd" opacity="0">
+      <circle class="glow-fwd" r="8"/><circle class="core-fwd" r="3.6"/>
+      <animateMotion dur="2.6s" begin="1.35s" repeatCount="indefinite" path="M472 110 H538"/>
+      <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.12;.88;1" dur="2.6s" begin="1.35s" repeatCount="indefinite"/>
+    </g>
+    <g class="pk pk-fwd" opacity="0">
+      <circle class="glow-fwd" r="8"/><circle class="core-fwd" r="3.6"/>
+      <animateMotion dur="2.6s" begin="2.25s" repeatCount="indefinite" path="M472 110 H538"/>
+      <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.12;.88;1" dur="2.6s" begin="2.25s" repeatCount="indefinite"/>
+    </g>
+    <g class="pk pk-back" opacity="0">
+      <circle class="glow-back" r="8"/><circle class="core-back" r="3.6"/>
+      <animateMotion dur="2.6s" begin="0.7s" repeatCount="indefinite" path="M538 140 H472"/>
+      <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.12;.88;1" dur="2.6s" begin="0.7s" repeatCount="indefinite"/>
+    </g>
+    <g class="pk pk-back" opacity="0">
+      <circle class="glow-back" r="8"/><circle class="core-back" r="3.6"/>
+      <animateMotion dur="2.6s" begin="1.9s" repeatCount="indefinite" path="M538 140 H472"/>
+      <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.12;.88;1" dur="2.6s" begin="1.9s" repeatCount="indefinite"/>
+    </g>
+    <g class="pk pk-back" opacity="0">
+      <circle class="glow-back" r="8"/><circle class="core-back" r="3.6"/>
+      <animateMotion dur="2.6s" begin="1.2s" repeatCount="indefinite" path="M288 140 H222"/>
+      <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.12;.88;1" dur="2.6s" begin="1.2s" repeatCount="indefinite"/>
+    </g>
+    <g class="pk pk-back" opacity="0">
+      <circle class="glow-back" r="8"/><circle class="core-back" r="3.6"/>
+      <animateMotion dur="2.6s" begin="2.5s" repeatCount="indefinite" path="M288 140 H222"/>
+      <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.12;.88;1" dur="2.6s" begin="2.5s" repeatCount="indefinite"/>
+    </g>
   </svg>
+  <p class="sig-caption" id="sig-caption" aria-live="polite">Survolez une étape du schéma pour en savoir plus.</p>
   <div class="stats">
     <div class="stat"><b>2022</b><span>Mentor FabLab à l'ODC, toujours en poste</span></div>
     <div class="stat"><b>M2</b><span>Master en réseaux et multimédia, 18/20</span></div>
@@ -511,6 +608,12 @@ footer { color: var(--muted); font-size: .9rem; padding: 2rem 0 0; border-top: 1
         <li>IA générative</li><li>Prompt engineering</li><li>n8n</li><li>Python</li><li>Flutter (notions)</li><li>Développement web et mobile</li><li>Développement assisté par IA</li>
       </ul>
     </div>
+    <div class="card">
+      <h3>Développement et données</h3>
+      <ul class="chips">
+        <li>Laravel (notions)</li><li>PHP (notions)</li><li>SQL</li><li>Bases de données</li>
+      </ul>
+    </div>
   </div>
 </section>
 
@@ -609,6 +712,28 @@ footer { color: var(--muted); font-size: .9rem; padding: 2rem 0 0; border-top: 1
     });
   }, { rootMargin: '-35% 0px -55% 0px' });
   document.querySelectorAll('main section[id]').forEach(function (s) { io.observe(s); });
+})();
+</script>
+<script>
+(function () {
+  var caption = document.getElementById('sig-caption');
+  var texts = {
+    capteur: '<strong>Capteur.</strong> Il relève les mesures sur le terrain et les envoie en continu.',
+    passerelle: '<strong>Passerelle.</strong> Elle regroupe les données et les transmet par MQTT ou LoRaWAN. Les commandes repassent par elle.',
+    application: '<strong>Application.</strong> Elle affiche les mesures, déclenche les alertes et renvoie les commandes.'
+  };
+  document.querySelectorAll('.signal .node').forEach(function (n) {
+    function show() {
+      document.querySelectorAll('.signal .node').forEach(function (o) { o.classList.remove('active'); });
+      n.classList.add('active');
+      caption.innerHTML = texts[n.getAttribute('data-step')];
+    }
+    function hide() { n.classList.remove('active'); }
+    n.addEventListener('mouseenter', show);
+    n.addEventListener('focus', show);
+    n.addEventListener('mouseleave', hide);
+    n.addEventListener('blur', hide);
+  });
 })();
 </script>
 </body>

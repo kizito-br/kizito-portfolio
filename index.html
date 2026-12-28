@@ -3964,54 +3964,23 @@
       <div class="media-tabs" role="tablist" aria-label="Filtrer la galerie">
         <button type="button" class="media-tab is-active" data-filter="all" role="tab" aria-selected="true">Tout</button>
         <button type="button" class="media-tab" data-filter="photo" role="tab" aria-selected="false">Photos (84)</button>
-        <button type="button" class="media-tab" data-filter="video" role="tab" aria-selected="false">Vidéos</button>
+        <button type="button" class="media-tab" data-filter="video" role="tab" aria-selected="false">Vidéos (1)</button>
       </div>
 
       <div class="media-grid" id="media-grid">
         <!-- Les 86 photos (media/photos/photo-01.jpg à photo-86.jpg) sont injectées dynamiquement ici -->
 
-        <!-- Vidéos : déposez vos vidéos MP4 dans media/videos/ -->
-        <article class="media-card" data-media="video">
+        <!-- Vidéos : fichiers MP4 HD dans media/videos/ -->
+        <article class="media-card has-media" data-media="video">
           <div class="media-frame">
-            <span class="media-badge">Vidéo</span>
+            <span class="media-badge">Vidéo HD</span>
             <video controls playsinline preload="metadata">
               <source src="media/videos/video-1.mp4" type="video/mp4">
             </video>
-            <div class="media-placeholder">
-              <span class="media-placeholder-icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                  <polygon points="5 3 19 12 5 21 5 3"/>
-                </svg>
-              </span>
-              <span>Vidéo prête à être ajoutée</span>
-              <code>media/videos/video-1.mp4</code>
-            </div>
           </div>
           <div class="media-body">
-            <h3>Démonstration prototype IoT</h3>
-            <p>Présentation en fonctionnement réel d'une solution embarquée connectée conçue et testée en laboratoire.</p>
-          </div>
-        </article>
-
-        <article class="media-card" data-media="video">
-          <div class="media-frame">
-            <span class="media-badge">Vidéo</span>
-            <video controls playsinline preload="metadata">
-              <source src="media/videos/video-2.mp4" type="video/mp4">
-            </video>
-            <div class="media-placeholder">
-              <span class="media-placeholder-icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                  <polygon points="5 3 19 12 5 21 5 3"/>
-                </svg>
-              </span>
-              <span>Vidéo prête à être ajoutée</span>
-              <code>media/videos/video-2.mp4</code>
-            </div>
-          </div>
-          <div class="media-body">
-            <h3>Atelier FabLab &amp; formation</h3>
-            <p>Immersion lors d'une session pratique d'accompagnement technique et de fabrication numérique.</p>
+            <h3>Démonstration &amp; activités terrain</h3>
+            <p>Vidéo en qualité originale présentant mes activités techniques, prototypes et accompagnements.</p>
           </div>
         </article>
       </div>
@@ -4771,18 +4740,8 @@
       videoCards.forEach(function (card) {
         var vid = card.querySelector('.media-frame video');
         if (!vid) return;
-        var srcEl = vid.querySelector('source');
-        vid.classList.add('is-missing');
-        vid.addEventListener('loadedmetadata', function () {
-          vid.classList.remove('is-missing');
-          card.classList.add('has-media');
-        });
-        if (srcEl) {
-          srcEl.addEventListener('error', function () {
-            vid.classList.add('is-missing');
-            card.classList.remove('has-media');
-          });
-        }
+        vid.classList.remove('is-missing');
+        card.classList.add('has-media');
       });
 
       function closeLightbox() {

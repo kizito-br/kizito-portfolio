@@ -11,32 +11,34 @@
 <style>
 :root {
   color-scheme: light;
-  --side: #0B3C42;
-  --side-ink: #E6F2F2;
-  --side-muted: #8FB7B9;
-  --paper: #F4F8F8;
+  --side: linear-gradient(165deg, #1E1B4B 0%, #0E5C6E 100%);
+  --side-ink: #F4F7FF;
+  --side-muted: #B3BEE6;
+  --paper: #F6F7FD;
   --card: #FFFFFF;
-  --ink: #0B3C42;
-  --teal: #14676E;
-  --accent: #D9662A;
-  --muted: #4A6366;
-  --line: #D5E3E4;
+  --ink: #1C2140;
+  --teal: #0E7C86;
+  --accent: #FF6B4A;
+  --accent2: #FFB547;
+  --muted: #5A6283;
+  --line: #E3E6F3;
   --serif: 'Fraunces', Georgia, 'Times New Roman', serif;
   --sans: 'Source Sans 3', 'Segoe UI', system-ui, sans-serif;
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
     color-scheme: dark;
-    --side: #061F22;
-    --side-ink: #E6F2F2;
-    --side-muted: #7FA9AB;
-    --paper: #0C2A2E;
-    --card: #113238;
-    --ink: #E6F2F2;
-    --teal: #7CC7CB;
-    --accent: #F0A06B;
-    --muted: #A9C4C5;
-    --line: #22494D;
+    --side: linear-gradient(165deg, #0A0B22 0%, #06303A 100%);
+    --side-ink: #F4F7FF;
+    --side-muted: #9AA6D6;
+    --paper: #0E1028;
+    --card: #171B3A;
+    --ink: #EEF1FF;
+    --teal: #5EE1E6;
+    --accent: #FF8A6B;
+    --accent2: #FFC46B;
+    --muted: #A9B1D6;
+    --line: #262B52;
   }
 }
 * { box-sizing: border-box; }
@@ -71,7 +73,7 @@ a:focus-visible, .nav a:focus-visible { outline: 3px solid var(--accent); outlin
   transition: background-color .2s, color .2s;
 }
 .nav a:hover { color: var(--side-ink); background: rgba(255,255,255,.06); }
-.nav a[aria-current="true"] { color: var(--side-ink); background: rgba(217,102,42,.18); box-shadow: inset 3px 0 0 var(--accent); }
+.nav a[aria-current="true"] { color: var(--side-ink); background: rgba(255,107,74,.2); box-shadow: inset 3px 0 0 var(--accent); }
 .side .foot { margin-top: auto; font-size: 0.85rem; color: var(--side-muted); }
 .side .foot a { color: var(--side-ink); }
 
@@ -202,6 +204,20 @@ footer { color: var(--muted); font-size: .9rem; padding: 2rem 0 0; border-top: 1
   .signal .flow { display: none; }
   .signal animate { display: none; }
 }
+
+/* Diplômes et domaines */
+.degrees { margin: 0 0 .5rem; }
+.degrees p { margin: .3rem 0; font-size: 1.08rem; color: var(--ink); max-width: none; }
+.degrees span { font-weight: 700; color: var(--teal); }
+.degrees em { font-style: normal; font-size: .8rem; font-weight: 700; color: #fff; background: linear-gradient(90deg, var(--accent), var(--accent2)); border-radius: 999px; padding: .1rem .55rem; margin-left: .35rem; vertical-align: 1px; }
+.domains { list-style: none; padding: 0; margin: 1.3rem 0 0; display: flex; flex-wrap: wrap; gap: .6rem; }
+.domains li { color: #fff; font-weight: 700; font-size: .95rem; padding: .6rem 1.1rem; border-radius: 14px; box-shadow: 0 6px 16px rgba(28,33,64,.12); }
+.domains li:nth-child(6n+1) { background: linear-gradient(135deg, #FF6B4A, #FFB547); }
+.domains li:nth-child(6n+2) { background: linear-gradient(135deg, #0E7C86, #2EC4B6); }
+.domains li:nth-child(6n+3) { background: linear-gradient(135deg, #5B4BDB, #8E7CFF); }
+.domains li:nth-child(6n+4) { background: linear-gradient(135deg, #1E88E5, #38BDF8); }
+.domains li:nth-child(6n+5) { background: linear-gradient(135deg, #E84393, #FF7AB6); }
+.domains li:nth-child(6n+6) { background: linear-gradient(135deg, #2E9E5B, #7BD389); }
 </style>
 </head>
 <body>
@@ -234,7 +250,18 @@ footer { color: var(--muted); font-size: .9rem; padding: 2rem 0 0; border-top: 1
   <div class="hero-top">
   <div class="hero-text">
   <h1>Wendpanga Kizito Bagré</h1>
-  <p class="title">Ingénieur réseaux informatiques, systèmes embarqués et IoT</p>
+  <div class="degrees">
+    <p><span>Ingénieur de conception</span> en réseau informatique et multimédia <em>Bac+5</em></p>
+    <p><span>Ingénieur de travaux</span> en informatique industrielle et maintenance <em>Bac+3</em></p>
+  </div>
+  <ul class="domains" aria-label="Domaines d'expertise">
+    <li>Réseau informatique</li>
+    <li>Systèmes embarqués</li>
+    <li>IoT</li>
+    <li>Électronique</li>
+    <li>Fabrication numérique</li>
+    <li>Multimédia</li>
+  </ul>
   <p class="lead">Je conçois des solutions qui relient capteurs, réseaux et utilisateurs, du prototype à la mise en service. Support technique, maintenance, électronique embarquée et fabrication numérique : une approche à la fois technique et pédagogique, au service des équipes.</p>
   <div class="cta">
     <a class="btn solid" href="mailto:kizitobagre54@gmail.com">Me contacter</a>
@@ -287,10 +314,10 @@ footer { color: var(--muted); font-size: .9rem; padding: 2rem 0 0; border-top: 1
     <!-- Rails et flèches animées -->
     <path class="track" d="M212 105 H273"/>
     <path class="track" d="M447 105 H508"/>
-    <path class="flow" d="M-6 -6 L6 0 L-6 6 Z"><animateMotion dur="1.8s" repeatCount="indefinite" path="M212 105 H273"/></path>
-    <path class="flow" d="M-6 -6 L6 0 L-6 6 Z"><animateMotion dur="1.8s" begin="0.9s" repeatCount="indefinite" path="M212 105 H273"/></path>
-    <path class="flow" d="M-6 -6 L6 0 L-6 6 Z"><animateMotion dur="1.8s" begin="0.4s" repeatCount="indefinite" path="M447 105 H508"/></path>
-    <path class="flow" d="M-6 -6 L6 0 L-6 6 Z"><animateMotion dur="1.8s" begin="1.3s" repeatCount="indefinite" path="M447 105 H508"/></path>
+    <path class="flow" opacity="0" d="M-6 -6 L6 0 L-6 6 Z"><animateMotion dur="1.8s" repeatCount="indefinite" path="M212 105 H273"/><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.1;0.85;1" dur="1.8s" repeatCount="indefinite"/></path>
+    <path class="flow" opacity="0" d="M-6 -6 L6 0 L-6 6 Z"><animateMotion dur="1.8s" begin="0.9s" repeatCount="indefinite" path="M212 105 H273"/><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.1;0.85;1" dur="1.8s" begin="0.9s" repeatCount="indefinite"/></path>
+    <path class="flow" opacity="0" d="M-6 -6 L6 0 L-6 6 Z"><animateMotion dur="1.8s" begin="0.4s" repeatCount="indefinite" path="M447 105 H508"/><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.1;0.85;1" dur="1.8s" begin="0.4s" repeatCount="indefinite"/></path>
+    <path class="flow" opacity="0" d="M-6 -6 L6 0 L-6 6 Z"><animateMotion dur="1.8s" begin="1.3s" repeatCount="indefinite" path="M447 105 H508"/><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.1;0.85;1" dur="1.8s" begin="1.3s" repeatCount="indefinite"/></path>
   </svg>
   <div class="stats">
     <div class="stat"><b>2022</b><span>Mentor FabLab à l'ODC, toujours en poste</span></div>

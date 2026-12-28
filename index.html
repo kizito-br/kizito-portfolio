@@ -1645,6 +1645,315 @@
         animation: none !important;
       }
     }
+
+    /* ===== Section Formation : cartes académiques premium ===== */
+    .edu-timeline {
+      position: relative;
+      list-style: none;
+      margin: 0;
+      padding: 0.25rem 0 0.25rem 2.25rem;
+      display: grid;
+      gap: 1.35rem;
+    }
+
+    .edu-timeline::before {
+      content: "";
+      position: absolute;
+      left: 11px;
+      top: 1.5rem;
+      bottom: 1.5rem;
+      width: 3px;
+      border-radius: 999px;
+      background: linear-gradient(180deg, var(--accent) 0%, var(--teal) 60%, var(--line) 100%);
+    }
+
+    .edu-item {
+      position: relative;
+    }
+
+    .edu-dot {
+      position: absolute;
+      left: -2.25rem;
+      top: 1.5rem;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: var(--card);
+      border: 3px solid var(--teal);
+      box-shadow: 0 0 0 4px var(--paper);
+      display: grid;
+      place-items: center;
+      z-index: 2;
+      transition: transform 0.28s ease, border-color 0.28s ease, box-shadow 0.28s ease;
+    }
+
+    .edu-dot::after {
+      content: "";
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--teal);
+    }
+
+    .edu-item.is-honors .edu-dot {
+      border-color: var(--accent);
+    }
+
+    .edu-item.is-honors .edu-dot::after {
+      background: var(--accent);
+    }
+
+    .edu-item:hover .edu-dot {
+      transform: scale(1.16);
+      box-shadow: 0 0 0 6px rgba(224, 122, 95, 0.16);
+    }
+
+    .edu-card {
+      position: relative;
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 1.3rem 1.45rem;
+      box-shadow: 0 8px 24px rgba(20, 33, 61, 0.05);
+      transition: transform 0.28s cubic-bezier(.22, 1, .36, 1),
+        border-color 0.28s ease,
+        box-shadow 0.28s ease;
+      overflow: hidden;
+    }
+
+    .edu-item.is-honors .edu-card {
+      border-top: 3px solid var(--accent);
+      box-shadow: 0 12px 30px rgba(20, 33, 61, 0.08);
+    }
+
+    .edu-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--teal);
+      box-shadow: 0 16px 36px rgba(20, 33, 61, 0.1);
+    }
+
+    .edu-item.is-honors .edu-card:hover {
+      border-color: var(--accent);
+    }
+
+    .edu-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem 0.75rem;
+      margin-bottom: 0.7rem;
+    }
+
+    .edu-meta-left {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .edu-year {
+      display: inline-flex;
+      align-items: center;
+      font-family: var(--serif);
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: #fff;
+      background: var(--teal);
+      padding: 0.16rem 0.72rem;
+      border-radius: 999px;
+    }
+
+    .edu-item.is-honors .edu-year {
+      background: var(--accent);
+    }
+
+    .edu-level {
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      color: var(--teal);
+      background: rgba(31, 95, 107, 0.1);
+      border: 1px solid rgba(31, 95, 107, 0.22);
+      padding: 0.16rem 0.65rem;
+      border-radius: 999px;
+    }
+
+    .edu-school {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    .edu-school svg {
+      width: 15px;
+      height: 15px;
+      color: var(--teal);
+      flex: 0 0 auto;
+    }
+
+    .edu-card h3 {
+      font-family: var(--serif);
+      font-size: 1.24rem;
+      font-weight: 700;
+      color: var(--ink);
+      margin: 0 0 0.25rem;
+      line-height: 1.25;
+    }
+
+    .edu-degree-sub {
+      font-size: 0.94rem;
+      font-weight: 600;
+      color: var(--teal);
+      margin: 0 0 0.75rem;
+    }
+
+    .edu-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      margin: 0 0 0.9rem;
+    }
+
+    .edu-grade {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--ink);
+      background: var(--paper);
+      border: 1px solid var(--line);
+      padding: 0.24rem 0.72rem;
+      border-radius: 999px;
+    }
+
+    .edu-grade b {
+      color: var(--accent);
+    }
+
+    .edu-honor {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      font-size: 0.83rem;
+      font-weight: 700;
+      color: var(--accent);
+      background: rgba(224, 122, 95, 0.11);
+      border: 1px solid rgba(224, 122, 95, 0.3);
+      padding: 0.24rem 0.75rem;
+      border-radius: 999px;
+    }
+
+    .edu-honor svg {
+      width: 14px;
+      height: 14px;
+      flex: 0 0 auto;
+    }
+
+    .edu-thesis {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.7rem;
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-left: 3px solid var(--teal);
+      border-radius: 0 12px 12px 0;
+      padding: 0.75rem 0.95rem;
+      margin-top: 0.25rem;
+    }
+
+    .edu-item.is-honors .edu-thesis {
+      border-left-color: var(--accent);
+    }
+
+    .edu-thesis-icon {
+      width: 28px;
+      height: 28px;
+      flex: 0 0 28px;
+      border-radius: 8px;
+      background: rgba(31, 95, 107, 0.11);
+      color: var(--teal);
+      display: grid;
+      place-items: center;
+      margin-top: 1px;
+    }
+
+    .edu-item.is-honors .edu-thesis-icon {
+      background: rgba(224, 122, 95, 0.13);
+      color: var(--accent);
+    }
+
+    .edu-thesis-icon svg {
+      width: 16px;
+      height: 16px;
+    }
+
+    .edu-thesis p {
+      margin: 0;
+      font-size: 0.91rem;
+      color: var(--muted);
+      line-height: 1.48;
+    }
+
+    .edu-thesis strong {
+      color: var(--ink);
+    }
+
+    .cert-desc {
+      margin: 0.3rem 0 0.55rem;
+      font-size: 0.92rem;
+      color: var(--muted);
+    }
+
+    .cert-pdf-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: var(--teal);
+      background: rgba(31, 95, 107, 0.09);
+      border: 1px solid rgba(31, 95, 107, 0.25);
+      padding: 0.32rem 0.82rem;
+      border-radius: 999px;
+      text-decoration: none;
+      transition: background-color 0.2s, color 0.2s, border-color 0.2s;
+    }
+
+    .cert-pdf-btn:hover {
+      background: var(--teal);
+      color: #fff;
+      border-color: var(--teal);
+    }
+
+    .cert-pdf-btn svg {
+      width: 15px;
+      height: 15px;
+    }
+
+    @media (max-width: 600px) {
+      .edu-timeline {
+        padding-left: 1.75rem;
+      }
+
+      .edu-timeline::before {
+        left: 8px;
+      }
+
+      .edu-dot {
+        left: -1.75rem;
+        width: 19px;
+        height: 19px;
+      }
+
+      .edu-card {
+        padding: 1.05rem 1.1rem;
+      }
+    }
   </style>
 </head>
 
@@ -2578,32 +2887,130 @@
 
     <section id="formation">
       <h2>Formation</h2>
-      <ol class="timeline">
-        <li>
-          <span class="when">2025</span><br>
-          <span class="org">Master 2, IST : Réseaux informatiques et multimédia</span>
-          <ul>
-            <li>Diplôme d'ingénieur de conception, moyenne 18/20, double félicitation du jury.</li>
-            <li>Concepteur de LaafiaScope : dispositif d'auscultation intelligent et connecté pour l'aide au diagnostic
-              pulmonaire.</li>
-          </ul>
+      <ol class="edu-timeline">
+        <li class="edu-item is-honors">
+          <span class="edu-dot" aria-hidden="true"></span>
+          <article class="edu-card">
+            <div class="edu-top">
+              <div class="edu-meta-left">
+                <span class="edu-year">2025</span>
+                <span class="edu-level">Bac+5 · Ingénieur de conception</span>
+              </div>
+              <span class="edu-school">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M22 10v6M2 10l10-5 10 5-10 5z"/>
+                  <path d="M6 12v5c3 3 9 3 12 0v-5"/>
+                </svg>
+                IST · Ouagadougou
+              </span>
+            </div>
+            <h3>Master 2 — Réseaux informatiques et multimédia</h3>
+            <p class="edu-degree-sub">Diplôme d'ingénieur de conception</p>
+            <div class="edu-badges">
+              <span class="edu-grade">Moyenne : <b>18 / 20</b></span>
+              <span class="edu-honor">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M12 2l2.9 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l7.1-1.01L12 2z"/>
+                </svg>
+                Double félicitation du jury
+              </span>
+            </div>
+            <div class="edu-thesis">
+              <span class="edu-thesis-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                  <polyline points="14 2 14 8 20 8"/>
+                  <line x1="16" y1="13" x2="8" y2="13"/>
+                  <line x1="16" y1="17" x2="8" y2="17"/>
+                </svg>
+              </span>
+              <p><strong>Mémoire — LaafiaScope :</strong> conception d'un dispositif d'auscultation intelligent et
+                connecté pour l'aide au diagnostic pulmonaire.</p>
+            </div>
+          </article>
         </li>
-        <li>
-          <span class="when">2020</span><br>
-          <span class="org">Master 1, CERCO Burkina : Ingénierie des systèmes d'information et conduite de projets
-            informatiques</span>
+
+        <li class="edu-item">
+          <span class="edu-dot" aria-hidden="true"></span>
+          <article class="edu-card">
+            <div class="edu-top">
+              <div class="edu-meta-left">
+                <span class="edu-year">2020</span>
+                <span class="edu-level">Bac+4</span>
+              </div>
+              <span class="edu-school">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M22 10v6M2 10l10-5 10 5-10 5z"/>
+                  <path d="M6 12v5c3 3 9 3 12 0v-5"/>
+                </svg>
+                CERCO Burkina
+              </span>
+            </div>
+            <h3>Master 1 — Ingénierie des systèmes d'information</h3>
+            <p class="edu-degree-sub" style="margin-bottom:0;">Option conduite de projets informatiques</p>
+          </article>
         </li>
-        <li>
-          <span class="when">2019</span><br>
-          <span class="org">Licence, CERCO Burkina : Informatique industrielle et maintenance</span>
-          <ul>
-            <li>Diplôme d'ingénieur de travaux, moyenne 16/20, félicitations du jury.</li>
-            <li>Mémoire : étude et conception d'un microclimat favorable aux légumes toute l'année au Burkina Faso.</li>
-          </ul>
+
+        <li class="edu-item is-honors">
+          <span class="edu-dot" aria-hidden="true"></span>
+          <article class="edu-card">
+            <div class="edu-top">
+              <div class="edu-meta-left">
+                <span class="edu-year">2019</span>
+                <span class="edu-level">Bac+3 · Ingénieur de travaux</span>
+              </div>
+              <span class="edu-school">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M22 10v6M2 10l10-5 10 5-10 5z"/>
+                  <path d="M6 12v5c3 3 9 3 12 0v-5"/>
+                </svg>
+                CERCO Burkina
+              </span>
+            </div>
+            <h3>Licence — Informatique industrielle et maintenance</h3>
+            <p class="edu-degree-sub">Diplôme d'ingénieur de travaux</p>
+            <div class="edu-badges">
+              <span class="edu-grade">Moyenne : <b>16 / 20</b></span>
+              <span class="edu-honor">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M12 2l2.9 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l7.1-1.01L12 2z"/>
+                </svg>
+                Félicitations du jury
+              </span>
+            </div>
+            <div class="edu-thesis">
+              <span class="edu-thesis-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                  <polyline points="14 2 14 8 20 8"/>
+                  <line x1="16" y1="13" x2="8" y2="13"/>
+                  <line x1="16" y1="17" x2="8" y2="17"/>
+                </svg>
+              </span>
+              <p><strong>Mémoire :</strong> étude et conception d'un microclimat favorable à la culture de légumes
+                toute l'année au Burkina Faso.</p>
+            </div>
+          </article>
         </li>
-        <li>
-          <span class="when">2015</span><br>
-          <span class="org">Baccalauréat série D, Lycée Bogodogo, Ouagadougou</span>
+
+        <li class="edu-item">
+          <span class="edu-dot" aria-hidden="true"></span>
+          <article class="edu-card">
+            <div class="edu-top">
+              <div class="edu-meta-left">
+                <span class="edu-year">2015</span>
+                <span class="edu-level">Série scientifique</span>
+              </div>
+              <span class="edu-school">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M22 10v6M2 10l10-5 10 5-10 5z"/>
+                  <path d="M6 12v5c3 3 9 3 12 0v-5"/>
+                </svg>
+                Lycée Bogodogo, Ouagadougou
+              </span>
+            </div>
+            <h3 style="margin-bottom:0;">Baccalauréat série D</h3>
+          </article>
         </li>
       </ol>
     </section>
@@ -2637,7 +3044,19 @@
             href="https://www.coursera.org/account/accomplishments/verify/L42TBHJCV6RB">Vérifier le certificat</a>
         </li>
         <li>
-          <h3>Bridge Connect Program 7</h3><span class="when">Ubuntu Knowledge Center · 2026</span>
+          <h3>Bridge Connect Program 7 — Anglais &amp; compétences numériques (CECR A2-B1)</h3>
+          <span class="when">Ubuntu Knowledge Center · Formation intensive (oct. – déc. 2026)</span>
+          <p class="cert-desc">Attestation de réussite au niveau <em>Lower Intermediate</em> (CEFR A2-B1) — maîtrise de
+            l'anglais professionnel et compétences numériques.</p>
+          <a class="cert-pdf-btn" href="certificats/bridge-connect-program-7.pdf" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+              <polyline points="14 2 14 8 20 8"/>
+              <line x1="12" y1="18" x2="12" y2="12"/>
+              <polyline points="9 15 12 18 15 15"/>
+            </svg>
+            Consulter l'attestation (PDF)
+          </a>
         </li>
       </ul>
     </section>
@@ -2669,7 +3088,8 @@
       <h2>Langues</h2>
       <div class="langs">
         <div><b>Français</b><span>Écrit et oral</span></div>
-        <div><b>Anglais</b><span>Niveau A2 – B1 (CECR)</span></div>
+        <div><b>Anglais</b><span>Niveau A2 – B1 (CECR) · <a href="certificats/bridge-connect-program-7.pdf"
+              target="_blank" rel="noopener">Attestation PDF</a></span></div>
         <div><b>Mooré</b><span>Écrit et oral</span></div>
         <div><b>Kassena</b><span>Notions</span></div>
       </div>

@@ -96,6 +96,7 @@
       gap: 2rem;
     }
 
+    .side .brand .bl2 { display: block; }
     .side .brand {
       font-family: var(--serif);
       font-size: 1.35rem;
@@ -541,18 +542,25 @@
         line-height: 1.15;
       }
 
-      .side .brand br {
-        display: none;
+      .side .brand .bl2 {
+        display: inline;
       }
 
       .side .role {
         display: none;
       }
 
+      .nav a {
+        flex: 0 0 auto;
+        white-space: nowrap;
+      }
       .nav {
         flex-direction: row;
         flex-wrap: nowrap;
         overflow-x: auto;
+        scroll-snap-type: x proximity;
+        -webkit-mask-image: linear-gradient(90deg, #000 88%, transparent);
+        mask-image: linear-gradient(90deg, #000 88%, transparent);
         -webkit-overflow-scrolling: touch;
         scrollbar-width: none;
         gap: 6px;
@@ -1394,195 +1402,70 @@
     }
 
     /* Responsive tablettes & mobiles : boucle verticale animée avec hub compact */
-    @container (max-width: 680px) {
-      .iot-cycle {
-        aspect-ratio: auto;
-        min-height: 0;
-        display: flex;
-        flex-direction: column;
-        align-items: stretch;
-        gap: 0.35rem;
-        padding: 0.2rem 0;
-      }
-
-      .iot-orbit-svg {
-        display: none;
-      }
-
-      .iot-hub {
-        position: relative;
-        left: auto;
-        top: auto;
-        transform: none;
-        width: 100%;
-        height: auto;
-        border-radius: 14px;
-        flex-direction: row;
-        flex-wrap: wrap;
-        justify-content: space-between;
-        text-align: left;
-        padding: 0.65rem 0.95rem;
-        margin-bottom: 0.45rem;
-        gap: 0.25rem 0.75rem;
-      }
-
-      .iot-hub::before,
-      .iot-hub::after {
-        display: none;
-      }
-
-      .iot-hub-step,
-      .iot-hub-title,
-      .iot-hub-sub {
-        margin: 0;
-      }
-
-      .iot-mob-flow {
-        display: flex;
-      }
-
-      .iot-card,
-      .iot-card[data-step="capteur"],
-      .iot-card[data-step="passerelle"],
-      .iot-card[data-step="bdd"],
-      .iot-card[data-step="application"],
-      .iot-card[data-step="actionneur"] {
-        position: relative;
-        left: auto;
-        right: auto;
-        top: auto;
-        bottom: auto;
-        width: 100%;
-        transform: none;
-        animation: none;
-        display: grid;
-        grid-template-columns: 64px minmax(0, 1fr);
-        align-items: center;
-        text-align: left;
-        gap: 0.1rem 0.85rem;
-        padding: 0.75rem 1.8rem 0.75rem 0.85rem;
-      }
-
-      .iot-card .iot-illus {
-        grid-row: 1 / span 2;
-        width: 58px;
-        height: 58px;
-        margin: 0;
-      }
-
-      .iot-card .iot-step-num {
-        top: 8px;
-        left: 10px;
-        font-size: 0.66rem;
-      }
-
-      .iot-card[data-step="capteur"]:hover,
-      .iot-card[data-step="capteur"].active,
-      .iot-card[data-step="passerelle"]:hover,
-      .iot-card[data-step="passerelle"].active,
-      .iot-card[data-step="bdd"]:hover,
-      .iot-card[data-step="bdd"].active,
-      .iot-card[data-step="application"]:hover,
-      .iot-card[data-step="application"].active,
-      .iot-card[data-step="actionneur"]:hover,
-      .iot-card[data-step="actionneur"].active {
-        transform: translateY(-2px);
-      }
-    }
-
-    @media (max-width: 760px) {
+        
+    /* Téléphone : le même cercle, recomposé à taille réduite */
+    @media (max-width: 680px) {
       .iot-cycle-shell {
-        padding: 0.9rem 0.8rem;
+        padding: 0.7rem;
         border-radius: 20px;
       }
 
       .iot-cycle {
-        aspect-ratio: auto;
+        aspect-ratio: 1 / 1.36;
         min-height: 0;
-        display: flex;
-        flex-direction: column;
-        align-items: stretch;
-        gap: 0.35rem;
-        padding: 0.2rem 0;
       }
 
-      .iot-orbit-svg {
-        display: none;
+      .iot-orbit-svg path,
+      .iot-orbit-svg circle {
+        vector-effect: non-scaling-stroke;
+      }
+
+      .arc-label,
+      .iot-mob-flow {
+        display: none !important;
       }
 
       .iot-hub {
-        position: relative;
-        left: auto;
-        top: auto;
-        transform: none;
-        width: 100%;
-        height: auto;
+        width: 104px;
+        height: 104px;
+        top: 54%;
+        padding: 0.35rem;
+      }
+
+      .iot-hub-step { font-size: 0.56rem; }
+      .iot-hub-title { font-size: 0.8rem; }
+      .iot-hub-sub { display: none; }
+
+      .iot-card {
+        width: 31%;
+        padding: 0.42rem 0.3rem 0.45rem;
         border-radius: 14px;
-        flex-direction: row;
-        flex-wrap: wrap;
-        justify-content: space-between;
-        text-align: left;
-        padding: 0.65rem 0.95rem;
-        margin-bottom: 0.45rem;
-        gap: 0.25rem 0.75rem;
-      }
-
-      .iot-hub::before,
-      .iot-hub::after {
-        display: none;
-      }
-
-      .iot-mob-flow {
-        display: flex;
-      }
-
-      .iot-card,
-      .iot-card[data-step="capteur"],
-      .iot-card[data-step="passerelle"],
-      .iot-card[data-step="bdd"],
-      .iot-card[data-step="application"],
-      .iot-card[data-step="actionneur"] {
-        position: relative;
-        left: auto;
-        right: auto;
-        top: auto;
-        bottom: auto;
-        width: 100%;
-        transform: none;
-        animation: none;
-        display: grid;
-        grid-template-columns: 64px minmax(0, 1fr);
-        align-items: center;
-        text-align: left;
-        gap: 0.1rem 0.85rem;
-        padding: 0.75rem 1.8rem 0.75rem 0.85rem;
       }
 
       .iot-card .iot-illus {
-        grid-row: 1 / span 2;
-        width: 58px;
-        height: 58px;
-        margin: 0;
+        width: 46px;
+        height: 46px;
+        margin: 0 auto 0.2rem;
       }
 
       .iot-card .iot-step-num {
-        top: 8px;
-        left: 10px;
-        font-size: 0.66rem;
+        font-size: 0.56rem;
+        top: 6px;
+        left: 7px;
       }
 
-      .iot-card[data-step="capteur"]:hover,
-      .iot-card[data-step="capteur"].active,
-      .iot-card[data-step="passerelle"]:hover,
-      .iot-card[data-step="passerelle"].active,
-      .iot-card[data-step="bdd"]:hover,
-      .iot-card[data-step="bdd"].active,
-      .iot-card[data-step="application"]:hover,
-      .iot-card[data-step="application"].active,
-      .iot-card[data-step="actionneur"]:hover,
-      .iot-card[data-step="actionneur"].active {
-        transform: translateY(-2px);
+      .iot-card h3 {
+        font-size: 0.74rem;
+        line-height: 1.15;
       }
+
+      .iot-card p { display: none; }
+
+      .iot-card[data-step="capteur"]     { left: 50%;  top: 15%; }
+      .iot-card[data-step="passerelle"]  { left: 83%;  top: 43%; }
+      .iot-card[data-step="actionneur"]  { left: 17%;  top: 43%; }
+      .iot-card[data-step="bdd"]         { left: 72%;  top: 81%; }
+      .iot-card[data-step="application"] { left: 28%;  top: 81%; }
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -2848,6 +2731,263 @@
       color: var(--teal);
       animation-delay: -1.4s;
     }
+
+    /* ===== Galerie Photos & Vidéos ===== */
+    .media-intro {
+      color: var(--muted);
+      margin-bottom: 1.2rem;
+    }
+
+    .media-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.55rem;
+      margin-bottom: 1.4rem;
+    }
+
+    .media-tab {
+      font-family: var(--sans);
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--muted);
+      background: var(--card);
+      border: 1.5px solid var(--line);
+      border-radius: 999px;
+      padding: 0.42rem 1.05rem;
+      cursor: pointer;
+      transition: background-color 0.22s ease, color 0.22s ease, border-color 0.22s ease, transform 0.22s ease;
+    }
+
+    .media-tab:hover {
+      border-color: var(--teal);
+      color: var(--ink);
+      transform: translateY(-2px);
+    }
+
+    .media-tab.is-active {
+      background: var(--teal);
+      border-color: var(--teal);
+      color: #fff;
+    }
+
+    .media-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+      gap: 1.2rem;
+    }
+
+    .media-card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 8px 24px rgba(20, 33, 61, 0.05);
+      transition: transform 0.28s cubic-bezier(.22, 1, .36, 1),
+        border-color 0.28s ease,
+        box-shadow 0.28s ease;
+    }
+
+    .media-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--accent);
+      box-shadow: 0 16px 34px rgba(20, 33, 61, 0.1);
+    }
+
+    .media-card.is-hidden {
+      display: none;
+    }
+
+    .media-frame {
+      position: relative;
+      aspect-ratio: 16 / 10;
+      background: linear-gradient(135deg, rgba(20, 33, 61, 0.07) 0%, rgba(31, 95, 107, 0.12) 100%);
+      overflow: hidden;
+      display: grid;
+      place-items: center;
+    }
+
+    .media-card[data-media="photo"].has-media .media-frame {
+      cursor: zoom-in;
+    }
+
+    .media-frame img,
+    .media-frame video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.4s cubic-bezier(.22, 1, .36, 1);
+    }
+
+    .media-card.has-media:hover .media-frame img {
+      transform: scale(1.06);
+    }
+
+    .media-frame img.is-missing,
+    .media-frame video.is-missing {
+      display: none;
+    }
+
+    .media-placeholder {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      padding: 1rem;
+      text-align: center;
+      color: var(--muted);
+    }
+
+    .media-card.has-media .media-placeholder {
+      display: none;
+    }
+
+    .media-placeholder-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 14px;
+      background: rgba(31, 95, 107, 0.12);
+      color: var(--teal);
+      display: grid;
+      place-items: center;
+    }
+
+    .media-card[data-media="video"] .media-placeholder-icon {
+      background: rgba(224, 122, 95, 0.14);
+      color: var(--accent);
+    }
+
+    .media-placeholder-icon svg {
+      width: 24px;
+      height: 24px;
+    }
+
+    .media-placeholder span {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    .media-placeholder code {
+      font-size: 0.74rem;
+      color: var(--teal);
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      padding: 0.1rem 0.45rem;
+    }
+
+    .media-badge {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      z-index: 2;
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      color: #fff;
+      background: rgba(20, 33, 61, 0.82);
+      backdrop-filter: blur(4px);
+      padding: 0.2rem 0.62rem;
+      border-radius: 999px;
+    }
+
+    .media-card[data-media="video"] .media-badge {
+      background: rgba(224, 122, 95, 0.92);
+    }
+
+    .media-body {
+      padding: 1rem 1.15rem 1.15rem;
+    }
+
+    .media-body h3 {
+      font-size: 1.02rem;
+      margin: 0 0 0.3rem;
+      color: var(--ink);
+    }
+
+    .media-body p {
+      margin: 0;
+      font-size: 0.9rem;
+      color: var(--muted);
+      line-height: 1.45;
+    }
+
+    /* Visionneuse Lightbox pour les photos */
+    .media-lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(10, 18, 32, 0.88);
+      backdrop-filter: blur(6px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+    }
+
+    .media-lightbox.is-open {
+      display: flex;
+      animation: lb-fade 0.22s ease;
+    }
+
+    @keyframes lb-fade {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    .media-lightbox-box {
+      position: relative;
+      max-width: min(920px, 94vw);
+      max-height: 88vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .media-lightbox-box img {
+      max-width: 100%;
+      max-height: 76vh;
+      border-radius: 14px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+      object-fit: contain;
+    }
+
+    .media-lightbox-caption {
+      color: #F5F7FA;
+      font-size: 0.96rem;
+      text-align: center;
+      margin: 0;
+    }
+
+    .media-lightbox-close {
+      position: fixed;
+      top: 16px;
+      right: 18px;
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      background: rgba(20, 33, 61, 0.85);
+      color: #fff;
+      font-size: 1.4rem;
+      line-height: 1;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+    }
+
+    .media-lightbox-close:hover {
+      background: var(--accent);
+      border-color: var(--accent);
+    }
   </style>
 </head>
 
@@ -2855,7 +2995,7 @@
 
   <aside class="side" aria-label="Navigation du portfolio">
     <div>
-      <p class="brand">Wendpanga<br>Kizito Bagré</p>
+      <p class="brand">Wendpanga <span class="bl2">Kizito Bagré</span></p>
       <p class="role">Ingénieur réseaux, systèmes embarqués &amp; IoT</p>
     </div>
     <nav class="nav" aria-label="Sections">
@@ -2864,6 +3004,7 @@
       <a href="#experience">Expérience</a>
       <a href="#projets">Projets</a>
       <a href="#accompagnements">Projets accompagnés</a>
+      <a href="#galerie">Photos &amp; vidéos</a>
       <a href="#competences">Compétences</a>
       <a href="#formation">Formation</a>
       <a href="#enseignement">Enseignement</a>
@@ -2922,7 +3063,7 @@
         <div class="iot-cycle-shell">
           <div class="iot-cycle">
             <!-- Pistes orbitales, flèches courbes & paquets lumineux (cycle 5 étapes) -->
-            <svg class="iot-orbit-svg" viewBox="0 0 840 600" aria-hidden="true">
+            <svg class="iot-orbit-svg" viewBox="0 0 840 600" preserveAspectRatio="none" aria-hidden="true">
               <defs>
                 <filter id="iot-glow" x="-50%" y="-50%" width="200%" height="200%">
                   <feGaussianBlur stdDeviation="3.5" result="blur" />
@@ -3715,6 +3856,132 @@
       </div>
     </section>
 
+    <section id="galerie">
+      <h2>Photos &amp; vidéos</h2>
+      <p class="media-intro">Aperçu en images et en vidéos de mes activités au FabLab, de mes prototypes IoT et des
+        sessions de formation sur le terrain.</p>
+
+      <div class="media-tabs" role="tablist" aria-label="Filtrer la galerie">
+        <button type="button" class="media-tab is-active" data-filter="all" role="tab" aria-selected="true">Tout</button>
+        <button type="button" class="media-tab" data-filter="photo" role="tab" aria-selected="false">Photos</button>
+        <button type="button" class="media-tab" data-filter="video" role="tab" aria-selected="false">Vidéos</button>
+      </div>
+
+      <div class="media-grid">
+        <!-- Photos : déposez vos images dans media/photos/ -->
+        <article class="media-card" data-media="photo">
+          <div class="media-frame">
+            <span class="media-badge">Photo</span>
+            <img src="media/photos/photo-1.jpg" alt="Atelier et mentorat au FabLab ODC" loading="lazy">
+            <div class="media-placeholder">
+              <span class="media-placeholder-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="3" y="3" width="18" height="18" rx="3"/>
+                  <circle cx="8.5" cy="8.5" r="1.5"/>
+                  <polyline points="21 15 16 10 5 21"/>
+                </svg>
+              </span>
+              <span>Photo prête à être ajoutée</span>
+              <code>media/photos/photo-1.jpg</code>
+            </div>
+          </div>
+          <div class="media-body">
+            <h3>FabLab &amp; fabrication numérique</h3>
+            <p>Accompagnement de projets, impression 3D, découpe laser et prototypage à l'Orange Digital Center.</p>
+          </div>
+        </article>
+
+        <article class="media-card" data-media="photo">
+          <div class="media-frame">
+            <span class="media-badge">Photo</span>
+            <img src="media/photos/photo-2.jpg" alt="Prototypes électroniques et IoT" loading="lazy">
+            <div class="media-placeholder">
+              <span class="media-placeholder-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="3" y="3" width="18" height="18" rx="3"/>
+                  <circle cx="8.5" cy="8.5" r="1.5"/>
+                  <polyline points="21 15 16 10 5 21"/>
+                </svg>
+              </span>
+              <span>Photo prête à être ajoutée</span>
+              <code>media/photos/photo-2.jpg</code>
+            </div>
+          </div>
+          <div class="media-body">
+            <h3>Prototypes électroniques &amp; IoT</h3>
+            <p>Conception de cartes embarquées, capteurs connectés et systèmes intelligents (ESP32, Arduino).</p>
+          </div>
+        </article>
+
+        <article class="media-card" data-media="photo">
+          <div class="media-frame">
+            <span class="media-badge">Photo</span>
+            <img src="media/photos/photo-3.jpg" alt="Sessions de formation et ateliers pratiques" loading="lazy">
+            <div class="media-placeholder">
+              <span class="media-placeholder-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="3" y="3" width="18" height="18" rx="3"/>
+                  <circle cx="8.5" cy="8.5" r="1.5"/>
+                  <polyline points="21 15 16 10 5 21"/>
+                </svg>
+              </span>
+              <span>Photo prête à être ajoutée</span>
+              <code>media/photos/photo-3.jpg</code>
+            </div>
+          </div>
+          <div class="media-body">
+            <h3>Formations &amp; caravanes numériques</h3>
+            <p>Ateliers pratiques avec les élèves, étudiants et entrepreneurs autour du numérique et de la robotique.</p>
+          </div>
+        </article>
+
+        <!-- Vidéos : déposez vos vidéos MP4 dans media/videos/ -->
+        <article class="media-card" data-media="video">
+          <div class="media-frame">
+            <span class="media-badge">Vidéo</span>
+            <video controls playsinline preload="metadata">
+              <source src="media/videos/video-1.mp4" type="video/mp4">
+            </video>
+            <div class="media-placeholder">
+              <span class="media-placeholder-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <polygon points="5 3 19 12 5 21 5 3"/>
+                </svg>
+              </span>
+              <span>Vidéo prête à être ajoutée</span>
+              <code>media/videos/video-1.mp4</code>
+            </div>
+          </div>
+          <div class="media-body">
+            <h3>Démonstration prototype IoT</h3>
+            <p>Présentation en fonctionnement réel d'une solution embarquée connectée conçue et testée en laboratoire.</p>
+          </div>
+        </article>
+
+        <article class="media-card" data-media="video">
+          <div class="media-frame">
+            <span class="media-badge">Vidéo</span>
+            <video controls playsinline preload="metadata">
+              <source src="media/videos/video-2.mp4" type="video/mp4">
+            </video>
+            <div class="media-placeholder">
+              <span class="media-placeholder-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <polygon points="5 3 19 12 5 21 5 3"/>
+                </svg>
+              </span>
+              <span>Vidéo prête à être ajoutée</span>
+              <code>media/videos/video-2.mp4</code>
+            </div>
+          </div>
+          <div class="media-body">
+            <h3>Atelier FabLab &amp; formation</h3>
+            <p>Immersion lors d'une session pratique d'accompagnement technique et de fabrication numérique.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
     <section id="competences">
       <h2>Compétences</h2>
       <div class="skills">
@@ -4143,6 +4410,15 @@
 
   </main>
 
+  <!-- Lightbox photos -->
+  <div class="media-lightbox" id="media-lightbox" role="dialog" aria-modal="true" aria-label="Aperçu photo">
+    <button type="button" class="media-lightbox-close" id="media-lightbox-close" aria-label="Fermer">&times;</button>
+    <div class="media-lightbox-box">
+      <img id="media-lightbox-img" src="" alt="">
+      <p class="media-lightbox-caption" id="media-lightbox-caption"></p>
+    </div>
+  </div>
+
   <script>
     (function () {
       var links = Array.prototype.slice.call(document.querySelectorAll('.nav a'));
@@ -4326,7 +4602,7 @@
       /* Révélation douce au défilement */
       if (!reduceMotion && 'IntersectionObserver' in window) {
         var revealTargets = Array.prototype.slice.call(document.querySelectorAll(
-          '.stat, .exp-current, .exp-pillar, .exp-trans-card, .project, .edu-item, .skills .card, .certs li, .langs div, .contact-card'
+          '.stat, .exp-current, .exp-pillar, .exp-trans-card, .project, .media-card, .edu-item, .skills .card, .certs li, .langs div, .contact-card'
         ));
         revealTargets.forEach(function (el) { el.classList.add('reveal-el'); });
 
@@ -4342,9 +4618,92 @@
         revealTargets.forEach(function (el) { rio.observe(el); });
       }
 
+      /* Galerie Photos & Vidéos : filtres, détection média et lightbox */
+      var mediaTabs = Array.prototype.slice.call(document.querySelectorAll('.media-tab'));
+      var mediaCards = Array.prototype.slice.call(document.querySelectorAll('.media-card'));
+      var lightbox = document.getElementById('media-lightbox');
+      var lightboxImg = document.getElementById('media-lightbox-img');
+      var lightboxCaption = document.getElementById('media-lightbox-caption');
+      var lightboxClose = document.getElementById('media-lightbox-close');
+
+      mediaTabs.forEach(function (tab) {
+        tab.addEventListener('click', function () {
+          var filter = tab.getAttribute('data-filter');
+          mediaTabs.forEach(function (t) {
+            var active = t === tab;
+            t.classList.toggle('is-active', active);
+            t.setAttribute('aria-selected', active ? 'true' : 'false');
+          });
+          mediaCards.forEach(function (card) {
+            var type = card.getAttribute('data-media');
+            var show = filter === 'all' || type === filter;
+            card.classList.toggle('is-hidden', !show);
+            if (show) card.classList.add('is-visible');
+          });
+        });
+      });
+
+      mediaCards.forEach(function (card) {
+        var img = card.querySelector('.media-frame img');
+        var vid = card.querySelector('.media-frame video');
+        if (img) {
+          function markImgLoaded() {
+            if (img.naturalWidth > 0) {
+              img.classList.remove('is-missing');
+              card.classList.add('has-media');
+            }
+          }
+          function markImgMissing() {
+            img.classList.add('is-missing');
+            card.classList.remove('has-media');
+          }
+          img.addEventListener('load', markImgLoaded);
+          img.addEventListener('error', markImgMissing);
+          if (img.complete) {
+            if (img.naturalWidth > 0) markImgLoaded();
+            else markImgMissing();
+          }
+          card.querySelector('.media-frame').addEventListener('click', function () {
+            if (!card.classList.contains('has-media') || !lightbox) return;
+            lightboxImg.src = img.src;
+            lightboxImg.alt = img.alt;
+            var titleEl = card.querySelector('.media-body h3');
+            lightboxCaption.textContent = titleEl ? titleEl.textContent : img.alt;
+            lightbox.classList.add('is-open');
+          });
+        }
+        if (vid) {
+          var srcEl = vid.querySelector('source');
+          vid.classList.add('is-missing');
+          vid.addEventListener('loadedmetadata', function () {
+            vid.classList.remove('is-missing');
+            card.classList.add('has-media');
+          });
+          if (srcEl) {
+            srcEl.addEventListener('error', function () {
+              vid.classList.add('is-missing');
+              card.classList.remove('has-media');
+            });
+          }
+        }
+      });
+
+      function closeLightbox() {
+        if (lightbox) lightbox.classList.remove('is-open');
+      }
+      if (lightboxClose) lightboxClose.addEventListener('click', closeLightbox);
+      if (lightbox) {
+        lightbox.addEventListener('click', function (e) {
+          if (e.target === lightbox) closeLightbox();
+        });
+      }
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape') closeLightbox();
+      });
+
       /* Onde légère et tactile au clic sur les éléments interactifs */
       if (!reduceMotion) {
-        var clickSelector = '.btn, .nav a, .stat, .project, .edu-card, .edu-step, .exp-pillar, .exp-trans-card, .certs li, .langs div, .cert-pdf-btn, .iot-autoplay-btn, .domains li, .chips li';
+        var clickSelector = '.btn, .nav a, .stat, .project, .media-tab, .media-card, .edu-card, .edu-step, .exp-pillar, .exp-trans-card, .certs li, .langs div, .cert-pdf-btn, .iot-autoplay-btn, .domains li, .chips li';
         document.addEventListener('click', function (e) {
           var host = e.target.closest(clickSelector);
           if (!host) return;

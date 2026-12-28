@@ -2772,14 +2772,14 @@
 
     .media-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
-      gap: 1.2rem;
+      grid-template-columns: repeat(auto-fill, minmax(min(220px, 100%), 1fr));
+      gap: 0.95rem;
     }
 
     .media-card {
       background: var(--card);
       border: 1px solid var(--line);
-      border-radius: 18px;
+      border-radius: 16px;
       overflow: hidden;
       display: flex;
       flex-direction: column;
@@ -2787,6 +2787,106 @@
       transition: transform 0.28s cubic-bezier(.22, 1, .36, 1),
         border-color 0.28s ease,
         box-shadow 0.28s ease;
+    }
+
+    .media-card[data-media="photo"] .media-frame {
+      aspect-ratio: 4 / 3;
+    }
+
+    .media-more-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 0.75rem;
+      margin-top: 1.4rem;
+    }
+
+    .media-more-btn {
+      font-family: var(--sans);
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--teal);
+      background: var(--card);
+      border: 2px solid var(--teal);
+      border-radius: 999px;
+      padding: 0.55rem 1.3rem;
+      cursor: pointer;
+      transition: background-color 0.22s ease, color 0.22s ease, transform 0.22s ease;
+    }
+
+    .media-more-btn:hover {
+      background: var(--teal);
+      color: #fff;
+      transform: translateY(-2px);
+    }
+
+    .media-more-btn.is-secondary {
+      border-color: var(--line);
+      color: var(--muted);
+    }
+
+    .media-more-btn.is-secondary:hover {
+      border-color: var(--accent);
+      background: var(--accent);
+      color: #fff;
+    }
+
+    .media-lightbox-nav {
+      position: fixed;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      background: rgba(20, 33, 61, 0.82);
+      color: #fff;
+      font-size: 1.6rem;
+      line-height: 1;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      transition: background-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .media-lightbox-nav:hover {
+      background: var(--accent);
+      border-color: var(--accent);
+      transform: translateY(-50%) scale(1.06);
+    }
+
+    .media-lightbox-nav.prev {
+      left: 16px;
+    }
+
+    .media-lightbox-nav.next {
+      right: 16px;
+    }
+
+    @media (max-width: 600px) {
+      .media-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 0.65rem;
+      }
+
+      .media-card[data-media="video"] {
+        grid-column: 1 / -1;
+      }
+
+      .media-lightbox-nav {
+        width: 38px;
+        height: 38px;
+        font-size: 1.35rem;
+      }
+
+      .media-lightbox-nav.prev {
+        left: 8px;
+      }
+
+      .media-lightbox-nav.next {
+        right: 8px;
+      }
     }
 
     .media-card:hover {
@@ -3863,77 +3963,12 @@
 
       <div class="media-tabs" role="tablist" aria-label="Filtrer la galerie">
         <button type="button" class="media-tab is-active" data-filter="all" role="tab" aria-selected="true">Tout</button>
-        <button type="button" class="media-tab" data-filter="photo" role="tab" aria-selected="false">Photos</button>
+        <button type="button" class="media-tab" data-filter="photo" role="tab" aria-selected="false">Photos (86)</button>
         <button type="button" class="media-tab" data-filter="video" role="tab" aria-selected="false">Vidéos</button>
       </div>
 
-      <div class="media-grid">
-        <!-- Photos : déposez vos images dans media/photos/ -->
-        <article class="media-card" data-media="photo">
-          <div class="media-frame">
-            <span class="media-badge">Photo</span>
-            <img src="media/photos/photo-1.jpg" alt="Atelier et mentorat au FabLab ODC" loading="lazy">
-            <div class="media-placeholder">
-              <span class="media-placeholder-icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                  <rect x="3" y="3" width="18" height="18" rx="3"/>
-                  <circle cx="8.5" cy="8.5" r="1.5"/>
-                  <polyline points="21 15 16 10 5 21"/>
-                </svg>
-              </span>
-              <span>Photo prête à être ajoutée</span>
-              <code>media/photos/photo-1.jpg</code>
-            </div>
-          </div>
-          <div class="media-body">
-            <h3>FabLab &amp; fabrication numérique</h3>
-            <p>Accompagnement de projets, impression 3D, découpe laser et prototypage à l'Orange Digital Center.</p>
-          </div>
-        </article>
-
-        <article class="media-card" data-media="photo">
-          <div class="media-frame">
-            <span class="media-badge">Photo</span>
-            <img src="media/photos/photo-2.jpg" alt="Prototypes électroniques et IoT" loading="lazy">
-            <div class="media-placeholder">
-              <span class="media-placeholder-icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                  <rect x="3" y="3" width="18" height="18" rx="3"/>
-                  <circle cx="8.5" cy="8.5" r="1.5"/>
-                  <polyline points="21 15 16 10 5 21"/>
-                </svg>
-              </span>
-              <span>Photo prête à être ajoutée</span>
-              <code>media/photos/photo-2.jpg</code>
-            </div>
-          </div>
-          <div class="media-body">
-            <h3>Prototypes électroniques &amp; IoT</h3>
-            <p>Conception de cartes embarquées, capteurs connectés et systèmes intelligents (ESP32, Arduino).</p>
-          </div>
-        </article>
-
-        <article class="media-card" data-media="photo">
-          <div class="media-frame">
-            <span class="media-badge">Photo</span>
-            <img src="media/photos/photo-3.jpg" alt="Sessions de formation et ateliers pratiques" loading="lazy">
-            <div class="media-placeholder">
-              <span class="media-placeholder-icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                  <rect x="3" y="3" width="18" height="18" rx="3"/>
-                  <circle cx="8.5" cy="8.5" r="1.5"/>
-                  <polyline points="21 15 16 10 5 21"/>
-                </svg>
-              </span>
-              <span>Photo prête à être ajoutée</span>
-              <code>media/photos/photo-3.jpg</code>
-            </div>
-          </div>
-          <div class="media-body">
-            <h3>Formations &amp; caravanes numériques</h3>
-            <p>Ateliers pratiques avec les élèves, étudiants et entrepreneurs autour du numérique et de la robotique.</p>
-          </div>
-        </article>
+      <div class="media-grid" id="media-grid">
+        <!-- Les 86 photos (media/photos/photo-01.jpg à photo-86.jpg) sont injectées dynamiquement ici -->
 
         <!-- Vidéos : déposez vos vidéos MP4 dans media/videos/ -->
         <article class="media-card" data-media="video">
@@ -3979,6 +4014,11 @@
             <p>Immersion lors d'une session pratique d'accompagnement technique et de fabrication numérique.</p>
           </div>
         </article>
+      </div>
+
+      <div class="media-more-wrap" id="media-more-wrap">
+        <button type="button" class="media-more-btn" id="media-more-btn">Afficher plus de photos</button>
+        <button type="button" class="media-more-btn is-secondary" id="media-all-btn">Tout afficher (86)</button>
       </div>
     </section>
 
@@ -4413,10 +4453,12 @@
   <!-- Lightbox photos -->
   <div class="media-lightbox" id="media-lightbox" role="dialog" aria-modal="true" aria-label="Aperçu photo">
     <button type="button" class="media-lightbox-close" id="media-lightbox-close" aria-label="Fermer">&times;</button>
+    <button type="button" class="media-lightbox-nav prev" id="media-lightbox-prev" aria-label="Photo précédente">&#8249;</button>
     <div class="media-lightbox-box">
       <img id="media-lightbox-img" src="" alt="">
       <p class="media-lightbox-caption" id="media-lightbox-caption"></p>
     </div>
+    <button type="button" class="media-lightbox-nav next" id="media-lightbox-next" aria-label="Photo suivante">&#8250;</button>
   </div>
 
   <script>
@@ -4618,73 +4660,128 @@
         revealTargets.forEach(function (el) { rio.observe(el); });
       }
 
-      /* Galerie Photos & Vidéos : filtres, détection média et lightbox */
+      /* Galerie Photos & Vidéos : 86 photos + filtres + pagination + lightbox navigable */
+      var TOTAL_PHOTOS = 86;
+      var INITIAL_PHOTOS = 12;
+      var PAGE_STEP = 18;
+      var shownPhotos = INITIAL_PHOTOS;
+      var activeFilter = 'all';
+      var currentPhotoIdx = 0;
+
+      var mediaGrid = document.getElementById('media-grid');
       var mediaTabs = Array.prototype.slice.call(document.querySelectorAll('.media-tab'));
-      var mediaCards = Array.prototype.slice.call(document.querySelectorAll('.media-card'));
+      var moreWrap = document.getElementById('media-more-wrap');
+      var moreBtn = document.getElementById('media-more-btn');
+      var allBtn = document.getElementById('media-all-btn');
       var lightbox = document.getElementById('media-lightbox');
       var lightboxImg = document.getElementById('media-lightbox-img');
       var lightboxCaption = document.getElementById('media-lightbox-caption');
       var lightboxClose = document.getElementById('media-lightbox-close');
+      var lightboxPrev = document.getElementById('media-lightbox-prev');
+      var lightboxNext = document.getElementById('media-lightbox-next');
+      var photoCards = [];
+
+      function photoSrc(index) {
+        var n = String(index + 1);
+        if (n.length < 2) n = '0' + n;
+        return 'media/photos/photo-' + n + '.jpg';
+      }
+
+      function openLightboxAt(index) {
+        if (!lightbox) return;
+        currentPhotoIdx = (index + TOTAL_PHOTOS) % TOTAL_PHOTOS;
+        lightboxImg.src = photoSrc(currentPhotoIdx);
+        lightboxImg.alt = 'Photo ' + (currentPhotoIdx + 1) + ' sur ' + TOTAL_PHOTOS;
+        lightboxCaption.textContent = 'Photo ' + (currentPhotoIdx + 1) + ' / ' + TOTAL_PHOTOS;
+        lightbox.classList.add('is-open');
+      }
+
+      if (mediaGrid) {
+        var firstVideo = mediaGrid.querySelector('.media-card[data-media="video"]');
+        for (var p = 0; p < TOTAL_PHOTOS; p++) {
+          (function (idx) {
+            var card = document.createElement('article');
+            card.className = 'media-card has-media';
+            card.setAttribute('data-media', 'photo');
+            card.innerHTML =
+              '<div class="media-frame">' +
+              '<span class="media-badge">Photo ' + (idx + 1) + '</span>' +
+              '<img src="' + photoSrc(idx) + '" alt="Activité FabLab, IoT et formation (' + (idx + 1) + ')" loading="lazy" decoding="async">' +
+              '</div>';
+            card.querySelector('.media-frame').addEventListener('click', function () {
+              openLightboxAt(idx);
+            });
+            if (firstVideo) mediaGrid.insertBefore(card, firstVideo);
+            else mediaGrid.appendChild(card);
+            photoCards.push(card);
+          })(p);
+        }
+      }
+
+      var videoCards = Array.prototype.slice.call(document.querySelectorAll('.media-card[data-media="video"]'));
+
+      function updateGalleryView() {
+        photoCards.forEach(function (card, idx) {
+          var show = (activeFilter === 'all' || activeFilter === 'photo') && idx < shownPhotos;
+          card.classList.toggle('is-hidden', !show);
+        });
+        videoCards.forEach(function (card) {
+          var show = activeFilter === 'all' || activeFilter === 'video';
+          card.classList.toggle('is-hidden', !show);
+        });
+        if (moreWrap) {
+          var showControls = activeFilter === 'all' || activeFilter === 'photo';
+          moreWrap.style.display = showControls ? 'flex' : 'none';
+          if (moreBtn) {
+            var remaining = TOTAL_PHOTOS - shownPhotos;
+            moreBtn.style.display = remaining > 0 ? 'inline-block' : 'none';
+            moreBtn.textContent = 'Afficher plus (' + Math.min(PAGE_STEP, remaining) + ' de plus)';
+          }
+          if (allBtn) {
+            allBtn.textContent = shownPhotos >= TOTAL_PHOTOS ? 'Réduire la galerie' : 'Tout afficher (' + TOTAL_PHOTOS + ')';
+          }
+        }
+      }
 
       mediaTabs.forEach(function (tab) {
         tab.addEventListener('click', function () {
-          var filter = tab.getAttribute('data-filter');
+          activeFilter = tab.getAttribute('data-filter');
           mediaTabs.forEach(function (t) {
             var active = t === tab;
             t.classList.toggle('is-active', active);
             t.setAttribute('aria-selected', active ? 'true' : 'false');
           });
-          mediaCards.forEach(function (card) {
-            var type = card.getAttribute('data-media');
-            var show = filter === 'all' || type === filter;
-            card.classList.toggle('is-hidden', !show);
-            if (show) card.classList.add('is-visible');
-          });
+          updateGalleryView();
         });
       });
 
-      mediaCards.forEach(function (card) {
-        var img = card.querySelector('.media-frame img');
+      if (moreBtn) {
+        moreBtn.addEventListener('click', function () {
+          shownPhotos = Math.min(TOTAL_PHOTOS, shownPhotos + PAGE_STEP);
+          updateGalleryView();
+        });
+      }
+      if (allBtn) {
+        allBtn.addEventListener('click', function () {
+          shownPhotos = shownPhotos >= TOTAL_PHOTOS ? INITIAL_PHOTOS : TOTAL_PHOTOS;
+          updateGalleryView();
+        });
+      }
+
+      videoCards.forEach(function (card) {
         var vid = card.querySelector('.media-frame video');
-        if (img) {
-          function markImgLoaded() {
-            if (img.naturalWidth > 0) {
-              img.classList.remove('is-missing');
-              card.classList.add('has-media');
-            }
-          }
-          function markImgMissing() {
-            img.classList.add('is-missing');
+        if (!vid) return;
+        var srcEl = vid.querySelector('source');
+        vid.classList.add('is-missing');
+        vid.addEventListener('loadedmetadata', function () {
+          vid.classList.remove('is-missing');
+          card.classList.add('has-media');
+        });
+        if (srcEl) {
+          srcEl.addEventListener('error', function () {
+            vid.classList.add('is-missing');
             card.classList.remove('has-media');
-          }
-          img.addEventListener('load', markImgLoaded);
-          img.addEventListener('error', markImgMissing);
-          if (img.complete) {
-            if (img.naturalWidth > 0) markImgLoaded();
-            else markImgMissing();
-          }
-          card.querySelector('.media-frame').addEventListener('click', function () {
-            if (!card.classList.contains('has-media') || !lightbox) return;
-            lightboxImg.src = img.src;
-            lightboxImg.alt = img.alt;
-            var titleEl = card.querySelector('.media-body h3');
-            lightboxCaption.textContent = titleEl ? titleEl.textContent : img.alt;
-            lightbox.classList.add('is-open');
           });
-        }
-        if (vid) {
-          var srcEl = vid.querySelector('source');
-          vid.classList.add('is-missing');
-          vid.addEventListener('loadedmetadata', function () {
-            vid.classList.remove('is-missing');
-            card.classList.add('has-media');
-          });
-          if (srcEl) {
-            srcEl.addEventListener('error', function () {
-              vid.classList.add('is-missing');
-              card.classList.remove('has-media');
-            });
-          }
         }
       });
 
@@ -4692,14 +4789,29 @@
         if (lightbox) lightbox.classList.remove('is-open');
       }
       if (lightboxClose) lightboxClose.addEventListener('click', closeLightbox);
+      if (lightboxPrev) lightboxPrev.addEventListener('click', function () { openLightboxAt(currentPhotoIdx - 1); });
+      if (lightboxNext) lightboxNext.addEventListener('click', function () { openLightboxAt(currentPhotoIdx + 1); });
       if (lightbox) {
         lightbox.addEventListener('click', function (e) {
           if (e.target === lightbox) closeLightbox();
         });
+        var touchStartX = 0;
+        lightbox.addEventListener('touchstart', function (e) {
+          touchStartX = e.changedTouches[0].clientX;
+        }, { passive: true });
+        lightbox.addEventListener('touchend', function (e) {
+          var dx = e.changedTouches[0].clientX - touchStartX;
+          if (Math.abs(dx) > 45) openLightboxAt(currentPhotoIdx + (dx < 0 ? 1 : -1));
+        }, { passive: true });
       }
       document.addEventListener('keydown', function (e) {
+        if (!lightbox || !lightbox.classList.contains('is-open')) return;
         if (e.key === 'Escape') closeLightbox();
+        else if (e.key === 'ArrowLeft') openLightboxAt(currentPhotoIdx - 1);
+        else if (e.key === 'ArrowRight') openLightboxAt(currentPhotoIdx + 1);
       });
+
+      updateGalleryView();
 
       /* Onde légère et tactile au clic sur les éléments interactifs */
       if (!reduceMotion) {

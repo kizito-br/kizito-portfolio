@@ -2051,11 +2051,11 @@
       height: 100%;
       border-radius: 999px;
       background: linear-gradient(90deg, var(--teal) 0%, var(--accent) 100%);
-      transition: width 1.35s cubic-bezier(.22, 1, .36, 1);
+      transition: width 0.85s cubic-bezier(.22, 1, .36, 1);
     }
 
-    .edu-journey.is-animated .edu-journey-fill {
-      width: 100%;
+    .edu-journey-fill.is-resetting {
+      transition: none;
     }
 
     .edu-step {
@@ -2087,36 +2087,33 @@
       display: grid;
       place-items: center;
       box-shadow: 0 4px 10px rgba(20, 33, 61, 0.08);
-      transition: transform 0.28s ease, border-color 0.35s ease, background-color 0.35s ease, color 0.35s ease;
+      transition: transform 0.32s cubic-bezier(.22, 1, .36, 1),
+        border-color 0.32s ease,
+        background-color 0.32s ease,
+        color 0.32s ease,
+        box-shadow 0.32s ease;
     }
 
-    .edu-journey.is-animated .edu-step-node {
+    .edu-step.is-passed .edu-step-node {
       border-color: var(--teal);
       color: var(--teal);
     }
 
-    .edu-journey.is-animated .edu-step:nth-of-type(1) .edu-step-node {
-      transition-delay: 0.1s;
-    }
-
-    .edu-journey.is-animated .edu-step:nth-of-type(2) .edu-step-node {
-      transition-delay: 0.38s;
-    }
-
-    .edu-journey.is-animated .edu-step:nth-of-type(3) .edu-step-node {
-      transition-delay: 0.68s;
-    }
-
-    .edu-journey.is-animated .edu-step:nth-of-type(4) .edu-step-node {
-      transition-delay: 0.98s;
+    .edu-step.is-current .edu-step-node {
+      transform: scale(1.14);
       border-color: var(--accent);
       background: var(--accent);
       color: #fff;
+      box-shadow: 0 0 0 6px rgba(224, 122, 95, 0.2), 0 6px 14px rgba(224, 122, 95, 0.28);
+    }
+
+    .edu-step.is-current .edu-step-name {
+      color: var(--accent);
     }
 
     .edu-step:hover .edu-step-node,
     .edu-step.is-selected .edu-step-node {
-      transform: scale(1.12);
+      transform: scale(1.14);
       border-color: var(--accent);
       background: var(--accent);
       color: #fff;
@@ -3299,7 +3296,8 @@
               </div>
               <div class="edu-head-text">
                 <h3>Master 1 : Ingénierie des systèmes d'information</h3>
-                <p class="edu-degree-sub" style="margin-bottom:0;">Option conduite de projets informatiques, CERCO Burkina</p>
+                <p class="edu-degree-sub" style="margin-bottom:0;">Option conduite de projets informatiques, CERCO
+                  Burkina</p>
               </div>
             </div>
           </article>
@@ -3363,8 +3361,10 @@
             <div class="edu-head-row" style="margin-bottom:0;">
               <div class="edu-logo-box" aria-hidden="true">
                 <svg viewBox="0 0 48 48" fill="none">
-                  <path d="M24 5L40 12V24C40 33.5 32.8 40.8 24 44C15.2 40.8 8 33.5 8 24V12L24 5Z" fill="#14213D" stroke="#1F5F6B" stroke-width="2"/>
-                  <text x="24" y="29" text-anchor="middle" fill="#FFFFFF" font-family="Georgia, serif" font-size="14" font-weight="700">LB</text>
+                  <path d="M24 5L40 12V24C40 33.5 32.8 40.8 24 44C15.2 40.8 8 33.5 8 24V12L24 5Z" fill="#14213D"
+                    stroke="#1F5F6B" stroke-width="2" />
+                  <text x="24" y="29" text-anchor="middle" fill="#FFFFFF" font-family="Georgia, serif" font-size="14"
+                    font-weight="700">LB</text>
                 </svg>
               </div>
               <div class="edu-head-text">
@@ -3451,8 +3451,8 @@
       <h2>Langues</h2>
       <div class="langs">
         <div><b>Français</b><span>Écrit et oral</span></div>
-        <div><b>Anglais</b><span>Niveau A2/B1 (CECR), <a href="certificats/bridge-connect-program-7.pdf"
-              target="_blank" rel="noopener">Attestation PDF</a></span></div>
+        <div><b>Anglais</b><span>Niveau A2/B1 (CECR), <a href="certificats/bridge-connect-program-7.pdf" target="_blank"
+              rel="noopener">Attestation PDF</a></span></div>
         <div><b>Mooré</b><span>Écrit et oral</span></div>
         <div><b>Kassena</b><span>Notions</span></div>
       </div>
@@ -3636,31 +3636,94 @@
     (function () {
       var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-      /* Animation du parcours académique (du Baccalauréat au Master 2) */
+      /* Défilé continuel du parcours académique (actif uniquement sur la section Formation) */
+      var formationSection = document.getElementById('formation');
       var journey = document.getElementById('edu-journey');
+      var journeyFill = journey ? journey.querySelector('.edu-journey-fill') : null;
       var stepBtns = Array.prototype.slice.call(document.querySelectorAll('.edu-step'));
       var eduItems = Array.prototype.slice.call(document.querySelectorAll('.edu-item'));
+      var eduTimer = null;
+      var eduIndex = 0;
+      var eduInView = false;
+      var eduHover = false;
 
-      if (journey) {
-        if (reduceMotion || !('IntersectionObserver' in window)) {
-          journey.classList.add('is-animated');
+      function renderEduStep(idx, instant) {
+        if (!journeyFill || !stepBtns.length) return;
+        var pct = (idx / (stepBtns.length - 1)) * 100;
+        if (instant) {
+          journeyFill.classList.add('is-resetting');
+          journeyFill.style.width = pct + '%';
+          journeyFill.offsetWidth;
+          journeyFill.classList.remove('is-resetting');
         } else {
-          var jio = new IntersectionObserver(function (entries) {
-            entries.forEach(function (entry) {
-              if (entry.isIntersecting) {
-                journey.classList.add('is-animated');
-                jio.unobserve(journey);
-              }
-            });
-          }, { threshold: 0.25 });
-          jio.observe(journey);
+          journeyFill.style.width = pct + '%';
+        }
+        stepBtns.forEach(function (b, i) {
+          b.classList.toggle('is-passed', i < idx);
+          b.classList.toggle('is-current', i === idx);
+        });
+      }
+
+      function stopEduLoop() {
+        if (eduTimer) {
+          clearTimeout(eduTimer);
+          eduTimer = null;
         }
       }
 
-      stepBtns.forEach(function (btn) {
+      function scheduleEduTick() {
+        stopEduLoop();
+        if (reduceMotion || !eduInView || eduHover || !stepBtns.length) return;
+        var delay = eduIndex === stepBtns.length - 1 ? 2100 : 1250;
+        eduTimer = setTimeout(function () {
+          if (!eduInView || eduHover) return;
+          if (eduIndex >= stepBtns.length - 1) {
+            eduIndex = 0;
+            renderEduStep(0, true);
+          } else {
+            eduIndex += 1;
+            renderEduStep(eduIndex, false);
+          }
+          scheduleEduTick();
+        }, delay);
+      }
+
+      if (journey && formationSection && stepBtns.length) {
+        if (reduceMotion || !('IntersectionObserver' in window)) {
+          renderEduStep(stepBtns.length - 1, true);
+        } else {
+          renderEduStep(0, true);
+          var jio = new IntersectionObserver(function (entries) {
+            entries.forEach(function (entry) {
+              eduInView = entry.isIntersecting;
+              if (eduInView) {
+                eduIndex = 0;
+                renderEduStep(0, true);
+                scheduleEduTick();
+              } else {
+                stopEduLoop();
+              }
+            });
+          }, { threshold: 0.15 });
+          jio.observe(formationSection);
+
+          journey.addEventListener('mouseenter', function () {
+            eduHover = true;
+            stopEduLoop();
+          });
+          journey.addEventListener('mouseleave', function () {
+            eduHover = false;
+            scheduleEduTick();
+          });
+        }
+      }
+
+      stepBtns.forEach(function (btn, idx) {
         btn.addEventListener('click', function () {
           var targetId = btn.getAttribute('data-edu-target');
           var targetEl = document.getElementById(targetId);
+          eduIndex = idx;
+          renderEduStep(idx, false);
           stepBtns.forEach(function (b) { b.classList.remove('is-selected'); });
           btn.classList.add('is-selected');
           eduItems.forEach(function (item) { item.classList.remove('is-focused'); });

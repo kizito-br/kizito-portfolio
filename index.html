@@ -3964,25 +3964,11 @@
       <div class="media-tabs" role="tablist" aria-label="Filtrer la galerie">
         <button type="button" class="media-tab is-active" data-filter="all" role="tab" aria-selected="true">Tout</button>
         <button type="button" class="media-tab" data-filter="photo" role="tab" aria-selected="false">Photos (84)</button>
-        <button type="button" class="media-tab" data-filter="video" role="tab" aria-selected="false">Vidéos (1)</button>
+        <button type="button" class="media-tab" data-filter="video" role="tab" aria-selected="false">Vidéos (13)</button>
       </div>
 
       <div class="media-grid" id="media-grid">
-        <!-- Les 86 photos (media/photos/photo-01.jpg à photo-86.jpg) sont injectées dynamiquement ici -->
-
-        <!-- Vidéos : fichiers MP4 HD dans media/videos/ -->
-        <article class="media-card has-media" data-media="video">
-          <div class="media-frame">
-            <span class="media-badge">Vidéo HD</span>
-            <video controls playsinline preload="metadata">
-              <source src="media/videos/video-1.mp4" type="video/mp4">
-            </video>
-          </div>
-          <div class="media-body">
-            <h3>Démonstration &amp; activités terrain</h3>
-            <p>Vidéo en qualité originale présentant mes activités techniques, prototypes et accompagnements.</p>
-          </div>
-        </article>
+        <!-- Les 84 photos (media/photos/photo-01.jpg à photo-84.jpg) et 13 vidéos (media/videos/video-01.mp4 à video-13.mp4) sont injectées dynamiquement ici -->
       </div>
 
       <div class="media-more-wrap" id="media-more-wrap">
@@ -4629,8 +4615,9 @@
         revealTargets.forEach(function (el) { rio.observe(el); });
       }
 
-      /* Galerie Photos & Vidéos : 84 photos + filtres + pagination + lightbox navigable */
+      /* Galerie Photos & Vidéos : 84 photos + 13 vidéos + filtres + pagination + lightbox navigable */
       var TOTAL_PHOTOS = 84;
+      var TOTAL_VIDEOS = 13;
       var INITIAL_PHOTOS = 12;
       var PAGE_STEP = 18;
       var shownPhotos = INITIAL_PHOTOS;
@@ -4649,11 +4636,18 @@
       var lightboxPrev = document.getElementById('media-lightbox-prev');
       var lightboxNext = document.getElementById('media-lightbox-next');
       var photoCards = [];
+      var videoCards = [];
+
+      function pad2(n) {
+        return n < 10 ? '0' + n : String(n);
+      }
 
       function photoSrc(index) {
-        var n = String(index + 1);
-        if (n.length < 2) n = '0' + n;
-        return 'media/photos/photo-' + n + '.jpg';
+        return 'media/photos/photo-' + pad2(index + 1) + '.jpg';
+      }
+
+      function videoSrc(index) {
+        return 'media/videos/video-' + pad2(index + 1) + '.mp4';
       }
 
       function openLightboxAt(index) {
@@ -4666,7 +4660,6 @@
       }
 
       if (mediaGrid) {
-        var firstVideo = mediaGrid.querySelector('.media-card[data-media="video"]');
         for (var p = 0; p < TOTAL_PHOTOS; p++) {
           (function (idx) {
             var card = document.createElement('article');
@@ -4680,22 +4673,45 @@
             card.querySelector('.media-frame').addEventListener('click', function () {
               openLightboxAt(idx);
             });
-            if (firstVideo) mediaGrid.insertBefore(card, firstVideo);
-            else mediaGrid.appendChild(card);
+            mediaGrid.appendChild(card);
             photoCards.push(card);
           })(p);
         }
-      }
 
-      var videoCards = Array.prototype.slice.call(document.querySelectorAll('.media-card[data-media="video"]'));
+        for (var v = 0; v < TOTAL_VIDEOS; v++) {
+          (function (idx) {
+            var card = document.createElement('article');
+            card.className = 'media-card has-media';
+            card.setAttribute('data-media', 'video');
+            card.innerHTML =
+              '<div class="media-frame">' +
+              '<span class="media-badge">Vidéo ' + (idx + 1) + '</span>' +
+              '<video controls playsinline preload="metadata">' +
+              '<source src="' + videoSrc(idx) + '" type="video/mp4">' +
+              '</video>' +
+              '</div>';
+            var vidEl = card.querySelector('video');
+            if (vidEl) {
+              vidEl.addEventListener('play', function () {
+                videoCards.forEach(function (other) {
+                  var ov = other.querySelector('video');
+                  if (ov && ov !== vidEl && !ov.paused) ov.pause();
+                });
+              });
+            }
+            mediaGrid.appendChild(card);
+            videoCards.push(card);
+          })(v);
+        }
+      }
 
       function updateGalleryView() {
         photoCards.forEach(function (card, idx) {
           var show = (activeFilter === 'all' || activeFilter === 'photo') && idx < shownPhotos;
           card.classList.toggle('is-hidden', !show);
         });
-        videoCards.forEach(function (card) {
-          var show = activeFilter === 'all' || activeFilter === 'video';
+        videoCards.forEach(function (card, idx) {
+          var show = activeFilter === 'video' || (activeFilter === 'all' && (idx < 4 || shownPhotos >= TOTAL_PHOTOS));
           card.classList.toggle('is-hidden', !show);
         });
         if (moreWrap) {
@@ -4736,13 +4752,6 @@
           updateGalleryView();
         });
       }
-
-      videoCards.forEach(function (card) {
-        var vid = card.querySelector('.media-frame video');
-        if (!vid) return;
-        vid.classList.remove('is-missing');
-        card.classList.add('has-media');
-      });
 
       function closeLightbox() {
         if (lightbox) lightbox.classList.remove('is-open');
